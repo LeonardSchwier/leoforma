@@ -26,11 +26,11 @@ Editor settings are in `.editorconfig`.
 ## Add a component
 
 1. Tokens: use existing roles and scales (`var(--ds-*)`). A new colour role goes in `ColorRoles` and both themes in `src/tokens/index.ts`, plus its pairs in `test/contrast.test.ts`. No literal colours in CSS.
-2. Implement in `src/components/<Name>.tsx` with a typed `<Name>Props` interface. Document props with `/** */` comments (they appear in the docs). Make accessible names required in the type where a control would have none. Add styles to `src/styles/components.css` using `ds-` classes.
+2. Implement in `src/components/<Name>.tsx` with a typed `<Name>Props` interface. Make accessible names required in the type where a control would have none. Add styles to `src/styles/components.css` using `ds-` classes.
 3. Export it from `src/index.ts`. Do not rename or remove existing exports.
 4. Test: a `describe` block in `test/components.test.tsx` for behaviour and keyboard handling.
-5. Axe test: call `expectNoAxeViolations` (`test/axeCheck.ts`) in that block. If it uses fake timers, call `vi.useRealTimers()` before axe.
-6. Docs: add the component and a `<!-- props:<Name>Props --><!-- /props -->` marker to the right page in `docs/components/` (or a new group page listed in `docs/components/README.md`), with accessibility notes. Run `npm run docs`.
+5. Axe test: call `expectNoAxeViolations` (`test/axeCheck.ts`) in that block.
+6. Docs: add the component and a `<!-- props:<Name>Props --><!-- /props -->` marker to the right page in `docs/components/` (or a new group page listed in `docs/components/README.md`), with accessibility notes. Run `npm run docs`, which fills the table's Prop, Type and Required columns from the types; write each prop's Notes cell in the table itself (`npm run docs` keeps it).
 7. Screenshot: add a demo to `site/main.tsx`, list it in `scripts/screenshots.mjs`, run `npm run screenshots`, commit the images (under 300 KB each, fictional content only) and link them from the component page and the README gallery.
 8. Add a line to `CHANGELOG.md`; run `npm run check`.
 

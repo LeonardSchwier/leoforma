@@ -1,6 +1,3 @@
-// Component gallery. It exists to generate the README screenshots
-// (npm run screenshots) and doubles as a manual check of both themes.
-// All content is fictional.
 import { render, type ComponentChildren } from "preact";
 import { useState } from "preact/hooks";
 import {

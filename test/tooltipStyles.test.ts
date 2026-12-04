@@ -2,13 +2,6 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 
-/**
- * WCAG 1.4.13 (hoverable): the pointer must be able to move onto a tooltip
- * without it disappearing. `pointer-events: none` on the tooltip would make the
- * hover handlers in `Tooltip.tsx` unreachable in a real browser, and jsdom does
- * not hit-test, so the component tests alone cannot catch it. This test reads
- * the stylesheet instead.
- */
 const css = readFileSync(join(__dirname, "../src/styles/components.css"), "utf8").replace(
   /\/\*[\s\S]*?\*\//g,
   "",

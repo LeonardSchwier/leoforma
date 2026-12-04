@@ -56,10 +56,6 @@ describe("Button", () => {
     expect(onClick).not.toHaveBeenCalled();
   });
 
-  // A natively disabled button drops focus (to the body in Chromium, checked
-  // there with Playwright), so a keyboard user who pressed "Save" would lose
-  // their place. jsdom does not model that, so the test pins the cause: a busy
-  // button must not be natively disabled, and focus must survive the rerender.
   it("stays focusable while loading, so a keyboard user keeps their place", () => {
     const { getByRole, rerender } = render(<Button>Save</Button>);
     const button = getByRole("button", { name: "Save" }) as HTMLButtonElement;
@@ -102,8 +98,6 @@ describe("Button", () => {
         </Button>
       </form>,
     );
-    // Enter and Space on a focused button, and Enter in a text field, all end in
-    // a click on the button, so the click is the one place to stop them.
     getByRole("button", { name: "Send" }).click();
     getByRole("button", { name: "Clear" }).click();
     expect(onSubmit).not.toHaveBeenCalled();
@@ -122,8 +116,6 @@ describe("Button", () => {
   });
 
   it("keeps a click on a loading button away from its ancestors", () => {
-    // A natively disabled button delivered no click to a clickable Card or row;
-    // the busy button must not start doing so.
     const onAncestorClick = vi.fn();
     const { getByRole } = render(
       <div onClick={onAncestorClick}>
@@ -467,7 +459,7 @@ describe("Tooltip", () => {
   afterEach(() => vi.useRealTimers());
 
   it("has no axe violations while shown", async () => {
-    vi.useRealTimers(); // axe-core schedules its own timers
+    vi.useRealTimers();
     const { container, getByRole } = render(
       <Tooltip content="Saves the note">
         <button>Save</button>
@@ -575,12 +567,10 @@ describe("Tooltip", () => {
         vi.advanceTimersByTime(100);
       });
       fireEvent.mouseEnter(button);
-      // Still shown, with no new hover delay (300 ms) to wait for.
       act(() => {
         vi.advanceTimersByTime(50);
       });
       expect(queryByRole("tooltip")).not.toBeNull();
-      // The cancelled grace timer must not close it later.
       act(() => {
         vi.advanceTimersByTime(5000);
       });
@@ -605,7 +595,7 @@ describe("Tooltip", () => {
       const { button, queryByRole } = openByHover();
       fireEvent.focus(button);
       fireEvent.mouseLeave(button);
-      expect(vi.getTimerCount()).toBe(1); // the grace period is running
+      expect(vi.getTimerCount()).toBe(1);
       expect(queryByRole("tooltip")).not.toBeNull();
       fireEvent.blur(button);
       expect(queryByRole("tooltip")).toBeNull();
@@ -653,15 +643,11 @@ describe("Tooltip", () => {
       const { container, button, getByRole } = openByHover();
       fireEvent.mouseLeave(button);
       fireEvent.mouseEnter(getByRole("tooltip"));
-      vi.useRealTimers(); // axe-core schedules its own timers
       await expectNoAxeViolations(container);
     });
   });
 
   describe("persistent while keyboard-focused (WCAG 1.4.13)", () => {
-    // jsdom answers `:focus-visible` exactly like `:focus`, so it cannot tell a
-    // click from a Tab. These tests set the answer themselves and send the
-    // focus events with `fireEvent`, as the rest of this file does.
     let focusVisible = false;
     beforeEach(() => {
       focusVisible = false;
@@ -689,7 +675,7 @@ describe("Tooltip", () => {
       const { button, getByRole, queryByRole } = openByKeyboardFocus();
       fireEvent.mouseEnter(button);
       fireEvent.mouseLeave(button);
-      expect(vi.getTimerCount()).toBe(0); // no grace timer is started
+      expect(vi.getTimerCount()).toBe(0);
       act(() => {
         vi.advanceTimersByTime(5000);
       });
@@ -725,8 +711,6 @@ describe("Tooltip", () => {
       fireEvent.mouseLeave(button);
       fireEvent.keyDown(document, { key: "Escape" });
       expect(queryByRole("tooltip")).toBeNull();
-      // Dismissed, then hovered open again: focus is still on the trigger, but
-      // the tooltip it is showing now was opened by the pointer.
       fireEvent.mouseEnter(button);
       act(() => {
         vi.advanceTimersByTime(300);
@@ -747,14 +731,14 @@ describe("Tooltip", () => {
       );
       const button = getByRole("button");
       fireEvent.mouseEnter(button);
-      focusVisible = false; // a click focuses a button without :focus-visible
+      focusVisible = false;
       fireEvent.focus(button);
       expect(queryByRole("tooltip")).not.toBeNull();
       fireEvent.mouseLeave(button);
       act(() => {
         vi.advanceTimersByTime(100);
       });
-      expect(queryByRole("tooltip")).not.toBeNull(); // grace period only
+      expect(queryByRole("tooltip")).not.toBeNull();
       act(() => {
         vi.advanceTimersByTime(100);
       });
@@ -770,7 +754,7 @@ describe("Tooltip", () => {
       const button = getByRole("button");
       fireEvent.focus(button);
       fireEvent.mouseEnter(button);
-      focusVisible = true; // the user pressed a key on the focused button
+      focusVisible = true;
       fireEvent.mouseLeave(button);
       act(() => {
         vi.advanceTimersByTime(5000);
@@ -785,7 +769,7 @@ describe("Tooltip", () => {
         </Tooltip>,
       );
       const button = getByRole("button");
-      focusVisible = true; // some other element has keyboard focus
+      focusVisible = true;
       fireEvent.mouseEnter(button);
       act(() => {
         vi.advanceTimersByTime(300);
@@ -815,7 +799,6 @@ describe("Tooltip", () => {
       const { container, button } = openByKeyboardFocus();
       fireEvent.mouseEnter(button);
       fireEvent.mouseLeave(button);
-      vi.useRealTimers(); // axe-core schedules its own timers
       await expectNoAxeViolations(container);
     });
   });
@@ -893,10 +876,6 @@ describe("Menu", () => {
     expect(document.activeElement).toBe(getByRole("menuitem", { name: "Delete" }));
   });
 
-  // Browsers refuse focus() on anything under visibility:hidden, but jsdom does
-  // not, so this emulates the rule. The menu renders hidden until it has been
-  // measured and positioned; moving focus in that first pass silently did
-  // nothing in Chromium and left the keyboard on the trigger.
   describe("focus while the menu is positioned", () => {
     function refuseFocusWhileHidden() {
       const nativeFocus = HTMLElement.prototype.focus;
@@ -904,8 +883,6 @@ describe("Menu", () => {
         this: HTMLElement,
         options?: FocusOptions,
       ) {
-        // Computed style, not the attribute text, so the emulation still
-        // applies if the hiding ever moves into a class.
         if (getComputedStyle(this).visibility === "hidden") return;
         nativeFocus.call(this, options);
       });
@@ -990,12 +967,10 @@ describe("Menu", () => {
 
   it("closes on an outside pointer press without stealing focus back", async () => {
     const { getByRole, queryByRole } = render(<MenuHarness />);
-    // act flushes the effect that installs the outside listener.
     await act(async () => {
       fireEvent.click(getByRole("button"));
     });
     await act(async () => {
-      // jsdom has no PointerEvent, so fireEvent.pointerDown dispatches nothing.
       fireEvent(document.body, new Event("pointerdown", { bubbles: true }));
     });
     expect(queryByRole("menu")).toBeNull();
@@ -1014,8 +989,6 @@ describe("Menu", () => {
   });
 });
 
-// WAI-ARIA menu button pattern: typing characters moves focus to the next item
-// whose name starts with them.
 describe("Menu typeahead", () => {
   const noop = () => undefined;
   function TypeaheadHarness({ labels }: { labels?: readonly string[] } = {}) {
@@ -1072,7 +1045,6 @@ describe("Menu typeahead", () => {
     expect(activeName()).toBe("Delete");
     vi.advanceTimersByTime(600);
     type("d");
-    // "Draft (locked)" is disabled and skipped, so the cycle wraps to Duplicate.
     expect(activeName()).toBe("Duplicate");
   });
 
@@ -1101,8 +1073,6 @@ describe("Menu typeahead", () => {
     type("e");
     vi.advanceTimersByTime(300);
     type("l");
-    // 600 ms since the first key, 300 since the last: still the one search "del".
-    // Taken as a fresh "l" it would have moved on to "Lock".
     expect(activeName()).toBe("Delete");
   });
 
@@ -1113,10 +1083,8 @@ describe("Menu typeahead", () => {
     expect(activeName()).toBe("Delete");
     vi.advanceTimersByTime(499);
     type("e");
-    // Still "de": stays on Delete.
     expect(activeName()).toBe("Delete");
     vi.advanceTimersByTime(500);
-    // A fresh "e", not "dee": lands on Edit.
     type("e");
     expect(activeName()).toBe("Edit");
   });
@@ -1154,7 +1122,6 @@ describe("Menu typeahead", () => {
     type("e");
     expect(activeName()).toBe("Delete");
     vi.advanceTimersByTime(501);
-    // A fresh "r", not the prefix "der", which would match nothing.
     type("r");
     expect(activeName()).toBe("Rename");
   });
@@ -1164,7 +1131,6 @@ describe("Menu typeahead", () => {
     type("d");
     type("r");
     type("a");
-    // "dra" would be the disabled "Draft (locked)": focus stays where it was.
     expect(activeName()).toBe("Duplicate");
   });
 
@@ -1182,7 +1148,6 @@ describe("Menu typeahead", () => {
       const notPrevented = type("r");
       expect(notPrevented).toBe(false);
       expect(hostShortcut).not.toHaveBeenCalled();
-      // Also when nothing matches: the key press still belongs to the menu.
       expect(type("z")).toBe(false);
       expect(hostShortcut).not.toHaveBeenCalled();
     } finally {
@@ -1205,8 +1170,6 @@ describe("Menu typeahead", () => {
     expect(activeName()).toBe("Archive");
   });
 
-  // On Windows AltGr is reported as Ctrl+Alt; a Polish or Czech layout types
-  // letters with it, so those must still count as typing.
   it("reads a character typed with AltGraph, which Windows reports as Ctrl+Alt", () => {
     const view = render(<TypeaheadHarness labels={["Archive", "ą first", "Other"]} />);
     fireEvent.click(view.getByRole("button", { name: "Note actions" }));
@@ -1245,7 +1208,6 @@ describe("Menu typeahead", () => {
     fireEvent.keyDown(document.activeElement as HTMLElement, { key: "End" });
     expect(activeName()).toBe("Rename");
     type("d");
-    // After Rename, wrapping to the first D.
     expect(activeName()).toBe("Duplicate");
   });
 
@@ -1256,7 +1218,6 @@ describe("Menu typeahead", () => {
     expect(activeName()).toBe("Delete");
     fireEvent.keyDown(document.activeElement as HTMLElement, { key: "Escape" });
     fireEvent.click(view.getByRole("button", { name: "Note actions" }));
-    // Reopened within the pause window: "e" must not extend the old "de".
     type("r");
     expect(activeName()).toBe("Rename");
   });
@@ -1281,8 +1242,6 @@ describe("Menu typeahead", () => {
       openSaveMenu();
       expect(type(" ")).toBe(false);
       expect(activeName()).toBe("Save as copy");
-      // The key-up that would click a native button is cancelled too (Firefox
-      // fires the click from keyup even when keydown was prevented).
       expect(keyUp()).toBe(false);
       for (const key of "as ") type(key);
       type("t");
@@ -1293,7 +1252,6 @@ describe("Menu typeahead", () => {
       openMenu();
       type("d");
       expect(activeName()).toBe("Duplicate");
-      // "d " starts nothing, so this is the activation key, not more typing.
       expect(type(" ")).toBe(true);
       expect(keyUp()).toBe(true);
     });
@@ -1305,15 +1263,11 @@ describe("Menu typeahead", () => {
       expect(keyUp()).toBe(true);
     });
 
-    // Fast typists press the next key before releasing the last: the Space
-    // key-up then arrives after another keydown and lands on the item that key
-    // just focused. It must still be cancelled, or Firefox clicks that item.
     it("cancels the key-up of a consumed Space even when another key went down first", () => {
       openSaveMenu();
       expect(type(" ")).toBe(false);
       type("a");
       expect(keyUp()).toBe(false);
-      // And only that one key-up.
       expect(keyUp()).toBe(true);
     });
 
@@ -1327,7 +1281,6 @@ describe("Menu typeahead", () => {
     it("does not let a key-up that never came swallow a later Space activation", () => {
       openSaveMenu();
       expect(type(" ")).toBe(false);
-      // No key-up (focus left the window); later a plain Space press activates.
       vi.advanceTimersByTime(600);
       expect(type(" ")).toBe(true);
       expect(keyUp()).toBe(true);
@@ -1348,7 +1301,6 @@ describe("Menu typeahead", () => {
     );
     fireEvent.click(getByRole("button", { name: "Note actions" }));
     type("r");
-    // Enter and Space on a native button are clicks; jsdom does not synthesise them.
     (document.activeElement as HTMLElement).click();
     expect(onSelect).toHaveBeenCalledTimes(1);
   });
@@ -1490,7 +1442,7 @@ describe("ToastRegion", () => {
   afterEach(() => vi.useRealTimers());
 
   it("has no axe violations", async () => {
-    vi.useRealTimers(); // axe-core schedules its own timers
+    vi.useRealTimers();
     const { container } = render(
       <ToastRegion
         onDismiss={() => undefined}
@@ -1558,9 +1510,6 @@ describe("ToastRegion", () => {
     expect(onDismiss).toHaveBeenCalledWith("a");
   });
 
-  // Hover and focus are independent reasons to hold a toast (WCAG 2.2.1): the
-  // pointer leaving must not resume the timer under a keyboard user who is still
-  // on the toast, and focus leaving must not resume it under a hovering pointer.
   it("stays paused while focus is inside, even after the pointer enters and leaves", () => {
     const onDismiss = vi.fn();
     const { getByRole } = render(
@@ -1814,10 +1763,10 @@ describe("Dialog focus trap", () => {
     const before = getByRole("button", { name: "Before" });
     const a = getByRole("radio", { name: "A" });
     a.focus();
-    expect(tab()).toBe(false); // wrapped by the trap, not left to the browser
+    expect(tab()).toBe(false);
     expect(document.activeElement).toBe(before);
     expect(tab(true)).toBe(false);
-    expect(document.activeElement).toBe(a); // B (tabindex -1) is not a tab stop
+    expect(document.activeElement).toBe(a);
   });
 
   it("does not start on a tabindex=-1 element", () => {
@@ -1859,7 +1808,6 @@ describe("Dialog focus trap", () => {
     expect(tab(true)).toBe(false);
     expect(document.activeElement).toBe(getByRole("button", { name: "Two" }));
     getByRole("dialog").focus();
-    // Forward Tab from the surface reaches the first stop natively.
     expect(tab()).toBe(true);
   });
 
@@ -1871,8 +1819,8 @@ describe("Dialog focus trap", () => {
       </Dialog>,
     );
     getByRole("button", { name: "Roving" }).focus();
-    expect(tab()).toBe(true); // the browser moves on to "After"
-    expect(tab(true)).toBe(false); // nothing before it: wrap to the last stop
+    expect(tab()).toBe(true);
+    expect(tab(true)).toBe(false);
     expect(document.activeElement).toBe(getByRole("button", { name: "After" }));
   });
 
@@ -1884,18 +1832,12 @@ describe("Dialog focus trap", () => {
       <Dialog title="T" onDismiss={() => {}} actions={<><Button>First</Button><Button>Last</Button></>} />,
       { container: host },
     );
-    // getByText, because Testing Library hides aria-hidden subtrees from getByRole.
     getByText("Last").focus();
     expect(tab()).toBe(false);
     expect(document.activeElement).toBe(getByText("First"));
   });
 });
 
-// A browser cannot focus a control that CSS takes out of rendering, so such a
-// control must not count as the first or last tab stop: when it did, Tab or
-// Shift+Tab at the real edge was left to the browser and left the modal (WCAG
-// 2.4.3). `checkVisibility` is how the trap asks; jsdom has none, so these tests
-// install a stand-in that follows the spec, and the last block runs without it.
 describe("Dialog focus trap and CSS-hidden controls", () => {
   let restoreCheckVisibility: () => void;
   beforeEach(() => {
@@ -1922,7 +1864,7 @@ describe("Dialog focus trap and CSS-hidden controls", () => {
     const first = getByRole("button", { name: "First" });
     const visible = getByRole("button", { name: "Visible" });
     visible.focus();
-    expect(tab()).toBe(false); // wrapped by the trap, not left to the browser
+    expect(tab()).toBe(false);
     expect(document.activeElement).toBe(first);
     expect(tab(true)).toBe(false);
     expect(document.activeElement).toBe(visible);
@@ -1940,7 +1882,7 @@ describe("Dialog focus trap and CSS-hidden controls", () => {
     );
     const one = getByRole("button", { name: "One" });
     const two = getByRole("button", { name: "Two" });
-    expect(document.activeElement).toBe(one); // not skipped for a ghost
+    expect(document.activeElement).toBe(one);
     expect(tab(true)).toBe(false);
     expect(document.activeElement).toBe(two);
     expect(tab()).toBe(false);
@@ -1978,7 +1920,7 @@ describe("Dialog focus trap and CSS-hidden controls", () => {
     );
     const shown = getByRole("button", { name: "Shown", hidden: true });
     shown.focus();
-    expect(tab()).toBe(false); // it is the last stop
+    expect(tab()).toBe(false);
     expect(document.activeElement).toBe(getByRole("button", { name: "Before" }));
     expect(tab(true)).toBe(false);
     expect(document.activeElement).toBe(shown);
@@ -2042,11 +1984,11 @@ describe("Dialog focus trap and CSS-hidden controls", () => {
     const before = getByRole("button", { name: "Before" });
     const summary = getByText("More");
     expect(document.activeElement).toBe(before);
-    expect(tab()).toBe(true); // the summary comes after it: the browser moves on
+    expect(tab()).toBe(true);
     summary.focus();
-    expect(tab()).toBe(false); // the summary is the last stop; Inner is hidden
+    expect(tab()).toBe(false);
     expect(document.activeElement).toBe(before);
-    expect(tab(true)).toBe(false); // Shift+Tab from the first stop reaches it
+    expect(tab(true)).toBe(false);
     expect(document.activeElement).toBe(summary);
   });
 
@@ -2062,7 +2004,7 @@ describe("Dialog focus trap and CSS-hidden controls", () => {
     );
     const inner = getByRole("button", { name: "Inner" });
     getByText("More").focus();
-    expect(tab()).toBe(true); // Inner is still ahead
+    expect(tab()).toBe(true);
     inner.focus();
     expect(tab()).toBe(false);
     expect(document.activeElement).toBe(getByRole("button", { name: "Before" }));
@@ -2109,7 +2051,6 @@ describe("Dialog focus trap and CSS-hidden controls", () => {
         </div>
       </Sheet>,
     );
-    // The close button comes first in a Sheet; "Visible" is the last real stop.
     const visible = getByRole("button", { name: "Visible" });
     visible.focus();
     expect(tab()).toBe(false);
@@ -2126,7 +2067,7 @@ describe("Dialog focus trap and CSS-hidden controls", () => {
       </Dialog>,
     );
     const one = getByRole("button", { name: "One" });
-    expect(tab()).toBe(false); // One is the last stop
+    expect(tab()).toBe(false);
     expect(document.activeElement).toBe(one);
   });
 
@@ -2142,9 +2083,9 @@ describe("Dialog focus trap and CSS-hidden controls", () => {
     const second = getByRole("button", { name: "Second" });
     const third = getByRole("button", { name: "Third" });
     second.focus();
-    expect(tab()).toBe(true); // Third is still ahead
+    expect(tab()).toBe(true);
     third.style.display = "none";
-    expect(tab()).toBe(false); // now Second is the last stop
+    expect(tab()).toBe(false);
     expect(document.activeElement).toBe(first);
     third.style.display = "";
     second.focus();
@@ -2163,11 +2104,11 @@ describe("Dialog focus trap and CSS-hidden controls", () => {
     );
     const summary = getByText("More");
     summary.focus();
-    expect(tab()).toBe(false); // closed: the summary is the last stop
+    expect(tab()).toBe(false);
     expect(document.activeElement).toBe(getByRole("button", { name: "Before" }));
     summary.parentElement!.setAttribute("open", "");
     summary.focus();
-    expect(tab()).toBe(true); // open: Inner follows it
+    expect(tab()).toBe(true);
     getByRole("button", { name: "Inner" }).focus();
     expect(tab()).toBe(false);
   });
@@ -2206,8 +2147,6 @@ describe("Dialog focus trap and CSS-hidden controls", () => {
   });
 });
 
-// Chrome before 105, Firefox before 106 and Safari before 17.4 have no
-// checkVisibility, and neither has jsdom: no stand-in is installed here.
 describe("Dialog focus trap in an engine without checkVisibility", () => {
   afterEach(() => resetOverlayStackForTests());
 
@@ -2237,13 +2176,10 @@ describe("Dialog focus trap in an engine without checkVisibility", () => {
       "Visible",
       "CSS ghost",
     ]);
-    // Known limit of the fallback: the CSS ghost still counts as the last stop.
     getByRole("button", { name: "Visible" }).focus();
     expect(tab()).toBe(true);
   });
 
-  // A closed <details> is decided from the markup, so it needs no
-  // checkVisibility: the content of one, nested ones included, is never a stop.
   it("still leaves the content of a closed <details> out, nested ones too", () => {
     const { getByRole, getByText } = render(
       <Dialog title="T" onDismiss={() => {}}>
@@ -2261,7 +2197,7 @@ describe("Dialog focus trap in an engine without checkVisibility", () => {
     const stops = focusableElements(getByRole("dialog"));
     expect(stops.map((stop) => stop.textContent)).toEqual(["A", "Outer"]);
     getByText("Outer").focus();
-    expect(tab()).toBe(false); // Outer is the last stop: wrap, do not leave
+    expect(tab()).toBe(false);
     expect(document.activeElement).toBe(getByRole("button", { name: "A" }));
   });
 
@@ -2287,11 +2223,6 @@ describe("Dialog focus trap in an engine without checkVisibility", () => {
   });
 });
 
-// A Dialog listens for Escape in the capture phase and stops the event, so a
-// Tooltip's own listener never saw it inside one: pressing Escape to hide a
-// tooltip closed the whole dialog and dropped what the user had typed (WCAG
-// 1.4.13, dismissible). A showing tooltip inside the dialog now takes the first
-// Escape and the next one reaches the dialog, as for a Menu.
 describe("Tooltip inside Dialog", () => {
   beforeEach(() => vi.useFakeTimers());
   afterEach(() => {
@@ -2312,7 +2243,6 @@ describe("Tooltip inside Dialog", () => {
     expect(document.activeElement).toBe(help);
     expect(getByRole("tooltip").textContent).toBe("Hint");
 
-    // Consumed: the browser default is cancelled and nothing else reacts to it.
     expect(fireEvent.keyDown(help, { key: "Escape" })).toBe(false);
     expect(queryByRole("tooltip")).toBeNull();
     expect(help.getAttribute("aria-describedby")).toBeNull();
@@ -2408,7 +2338,6 @@ describe("Tooltip inside Dialog", () => {
     );
     const { getByRole, queryByRole, rerender } = render(dialog(false));
     expect(getByRole("tooltip")).toBeTruthy();
-    // The state still says open, but nothing is showing.
     rerender(dialog(true));
     expect(queryByRole("tooltip")).toBeNull();
     fireEvent.keyDown(getByRole("button", { name: "Help" }), { key: "Escape" });
@@ -2433,8 +2362,6 @@ describe("Tooltip inside Dialog", () => {
     });
     expect(getAllByRole("tooltip")).toHaveLength(1);
 
-    // The tooltip behind the modal must not swallow the Escape meant for it, and
-    // it is not the dialog's to hide.
     fireEvent.keyDown(getByRole("button", { name: "Inside" }), { key: "Escape" });
     expect(onDismiss).toHaveBeenCalledWith("escape");
     expect(getAllByRole("tooltip")).toHaveLength(1);
@@ -2460,7 +2387,6 @@ describe("Tooltip inside Dialog", () => {
       vi.advanceTimersByTime(1);
     });
     expect(getByRole("tooltip")).toBeTruthy();
-    // The upper dialog owns this Escape and has no tooltip of its own.
     fireEvent.keyDown(getByRole("button", { name: "Upper action" }), { key: "Escape" });
     expect(upper).toHaveBeenCalledWith("escape");
     expect(lower).not.toHaveBeenCalled();
@@ -2504,7 +2430,7 @@ describe("Tooltip inside Dialog", () => {
   });
 
   it("has no axe violations with a tooltip showing in a dialog", async () => {
-    vi.useRealTimers(); // axe-core schedules its own timers
+    vi.useRealTimers();
     const { container, getByRole } = render(
       <Dialog title="Note" onDismiss={() => undefined}>
         <Tooltip content="Hint">
@@ -2584,7 +2510,6 @@ describe("Menu inside Dialog", () => {
     const trigger = getByRole("button", { name: "Note actions" });
     fireEvent.click(trigger);
     const item = getByRole("menuitem", { name: "Rename" });
-    // Nothing tabbable follows the menu, so the trap wraps to the trigger.
     expect(fireEvent.keyDown(item, { key: "Tab" })).toBe(false);
     expect(document.activeElement).toBe(trigger);
   });
@@ -2665,8 +2590,6 @@ describe("roving tab stop when the selection is disabled", () => {
       <Tabs label="Sections" value="a" onChange={() => {}} items={tabItems} />,
     );
     const tabs = getAllByRole("tab") as HTMLButtonElement[];
-    // A disabled button cannot take focus: a stop on it would leave the whole
-    // group unreachable by keyboard.
     expect(tabs.map((tab) => tab.tabIndex)).toEqual([-1, 0, -1]);
     expect(tabs[0]!.getAttribute("aria-selected")).toBe("true");
   });
@@ -2818,11 +2741,6 @@ describe("rovingTabStop", () => {
   });
 });
 
-// A chord such as Alt+ArrowLeft (history back), Ctrl+ArrowRight (word jump,
-// virtual desktop switch) or Cmd+ArrowDown belongs to the browser, the OS or the
-// host app. A widget that treats it as a plain arrow both moves its own
-// selection and cancels the shortcut, because it calls preventDefault.
-// fireEvent returns false when the event was cancelled.
 describe("keys that are not the widget's own", () => {
   const chords = [
     { altKey: true },
@@ -2842,7 +2760,6 @@ describe("keys that are not the widget's own", () => {
     }
     expect(onChange).not.toHaveBeenCalled();
     expect(document.activeElement).toBe(one);
-    // The plain key still works, so the guard is not just a dead handler.
     expect(fireEvent.keyDown(one, { key: "ArrowRight" })).toBe(false);
     expect(onChange).toHaveBeenCalledWith("c");
   });
@@ -2913,7 +2830,6 @@ describe("keys that are not the widget's own", () => {
       const input = getByLabelText("Name");
       expect(fireEvent.keyDown(input, { key: "Escape", isComposing: true })).toBe(true);
       expect(onDismiss).not.toHaveBeenCalled();
-      // Once composition has ended, Escape closes the dialog as before.
       expect(fireEvent.keyDown(input, { key: "Escape" })).toBe(false);
       expect(onDismiss).toHaveBeenCalledWith("escape");
     });
@@ -2957,9 +2873,6 @@ describe("keys that are not the widget's own", () => {
   });
 });
 
-// Preact accepts both `class` and `className`. The components used to spread the
-// host's props and then set `class` themselves, so a host's `class` vanished
-// without a warning.
 describe("host class names", () => {
   it("keeps `class` as well as `className` on every spread-props component", () => {
     const { container } = render(

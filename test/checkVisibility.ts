@@ -1,15 +1,3 @@
-/** jsdom has no `Element.checkVisibility` (it does no layout), so a test that
- * wants the browser's answer installs this stand-in. It follows the parts of the
- * spec the focus trap relies on: an element with no box (`display: none` on it or
- * an ancestor or `display: contents` on it, `[hidden]` through jsdom's own
- * stylesheet) is not visible, neither is content of a closed `<details>` other
- * than its first `<summary>` (Chromium gives it `content-visibility: hidden`),
- * and with `visibilityProperty` (or its older name `checkVisibilityCSS`) a
- * computed `visibility` of `hidden` or `collapse` counts too. Opacity and `content-visibility: auto` are never read,
- * which is what the trap asks for. `content-visibility: hidden` is modelled only
- * for a closed `<details>`. The real engine is not exercised by the suite: the
- * check against Chromium is recorded in ROADMAP.md. Returns the function that
- * removes the stand-in. */
 export function installCheckVisibilityStub(): () => void {
   const had = Object.prototype.hasOwnProperty.call(
     Element.prototype,
@@ -25,8 +13,6 @@ export function installCheckVisibilityStub(): () => void {
     options: CheckVisibilityOptions,
   ): boolean {
     if (!element.isConnected) return false;
-    // `display: contents` leaves the element itself without a box (its
-    // children still have one).
     if (getComputedStyle(element).display === "contents") return false;
     for (
       let node: Element | null = element;

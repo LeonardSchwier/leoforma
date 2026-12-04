@@ -13,7 +13,6 @@ export interface MenuItem {
   onSelect: () => void;
   icon?: ComponentChildren;
   disabled?: boolean;
-  /** Says why the item is unavailable, and connects to it for screen readers. */
   disabledReason?: string;
   variant?: MenuItemVariant;
 }
@@ -45,8 +44,6 @@ function enabledItems(menu: HTMLElement): HTMLButtonElement[] {
   );
 }
 
-/** WAI-ARIA menu button. Position is computed in a layout effect, hidden until
- * measured, so the menu never flashes in the wrong place or off screen. */
 export function Menu({
   label,
   trigger,
@@ -62,11 +59,7 @@ export function Menu({
   const triggerRef = useRef<HTMLButtonElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
   const focusEdgeRef = useRef<"first" | "last">("first");
-  // What was typed since the last pause, and when. A timestamp rather than a
-  // timer: nothing to clean up, and a stale search can never outlive the menu.
   const typeaheadRef = useRef({ buffer: "", at: 0 });
-  // A Space the search consumed must not also activate the focused item when it
-  // is released.
   const swallowSpaceUpRef = useRef(false);
   const idRef = useRef<string | undefined>(undefined);
   if (!idRef.current) {
@@ -121,12 +114,6 @@ export function Menu({
     setPosition({ left, top, maxHeight });
   }, [align, open]);
 
-  // Focus moves in only once the menu is visible. While it is being measured it
-  // renders with visibility:hidden, and a browser refuses focus() on a hidden
-  // element, so focusing in the measuring pass above left the keyboard on the
-  // trigger (jsdom does not enforce this, which is how it went unnoticed). Keyed
-  // on `positioned`, not on `position`, so re-positioning an open menu (an
-  // `align` change) does not pull focus back to an edge item.
   const positioned = position !== null;
   useLayoutEffect(() => {
     if (!open || !positioned || !menuRef.current) return;
@@ -138,8 +125,6 @@ export function Menu({
     target?.focus();
   }, [open, positioned]);
 
-  // A disabled trigger or an empty list cannot be reopened, so an already open
-  // menu must not linger. Focus is not moved: the trigger cannot take it.
   const unavailable = disabled || items.length === 0;
   useEffect(() => {
     if (open && unavailable) close(false);
@@ -168,21 +153,12 @@ export function Menu({
     };
   }, [open]);
 
-  /** Type-ahead: characters typed in quick succession move focus to the next
-   * enabled item whose label starts with them. The menu consumes every
-   * character it reads, matched or not, so a host's single-key shortcut does
-   * not fire for a key that was meant for the menu (Escape works the same way).
-   * Space is the exception, because it also activates the focused item: it
-   * joins a search only while one is under way and only when something starts
-   * with the text so far, a space included ("Save as"). Pressed straight after
-   * "d" that lands on "Delete", it still activates "Delete". */
   function typeAhead(
     event: JSX.TargetedKeyboardEvent<HTMLDivElement>,
     menu: HTMLElement,
   ) {
     const isSpace = event.key === " ";
     if (isSpace && event.repeat && swallowSpaceUpRef.current) {
-      // A held Space repeats its keydown; the press the search took keeps it.
       event.preventDefault();
       event.stopPropagation();
       return;
@@ -214,9 +190,6 @@ export function Menu({
     }
     event.preventDefault();
     event.stopPropagation();
-    // Set by this Space press only: other keys going down while it is still
-    // held (fast typing rolls one key into the next) must not clear it, or its
-    // key-up would reach the item the search just focused and click it.
     if (isSpace) swallowSpaceUpRef.current = true;
     typeaheadRef.current = { buffer, at: now };
     if (match >= 0) available[match]?.focus();
@@ -233,8 +206,6 @@ export function Menu({
     const menu = menuRef.current;
     if (!menu) return;
     if (event.key === "Escape") {
-      // The menu consumes the key, so neither an enclosing Dialog nor a host's
-      // document listener also reacts to the same press.
       event.preventDefault();
       event.stopPropagation();
       close(true);
@@ -248,7 +219,6 @@ export function Menu({
       typeAhead(event, menu);
       return;
     }
-    // Alt, Ctrl and Meta chords stay with the browser and the host.
     if (!isPlainKeyPress(event)) return;
     const available = enabledItems(menu);
     if (available.length === 0) return;

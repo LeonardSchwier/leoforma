@@ -14,10 +14,8 @@ function useFieldId(explicit: string | undefined): string {
 }
 
 interface FieldProps {
-  /** Visible label, associated with the control through `for`. */
   label: string;
   hint?: ComponentChildren;
-  /** Marks the control invalid and connects this text as its description. */
   error?: ComponentChildren;
 }
 
@@ -146,8 +144,6 @@ export type SelectProps = FieldProps &
     options: readonly SelectOption[];
   };
 
-/** A native select: the platform's picker is the accessible one on every
- * target, including touch. */
 export function Select({
   label,
   hint,
@@ -216,8 +212,6 @@ export function Checkbox({
 
 export type SwitchProps = CheckboxProps;
 
-/** A checkbox input with `role="switch"`: keeps native Space handling, form
- * participation, and label association while announcing on and off. */
 export function Switch({
   label,
   className,

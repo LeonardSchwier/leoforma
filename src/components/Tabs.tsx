@@ -12,7 +12,6 @@ export interface TabItem {
 }
 
 export interface TabsProps {
-  /** Accessible name of the tab list. */
   label: string;
   items: readonly TabItem[];
   value: string;
@@ -22,8 +21,6 @@ export interface TabsProps {
 
 let tabsCounter = 0;
 
-/** WAI-ARIA tabs with automatic activation: an arrow key both moves focus and
- * selects, because panels here render without a network or heavy load. */
 export function Tabs({ label, items, value, onChange, className }: TabsProps): JSX.Element {
   const idRef = useRef<string | undefined>(undefined);
   if (!idRef.current) {
@@ -38,8 +35,6 @@ export function Tabs({ label, items, value, onChange, className }: TabsProps): J
   );
   const selected = items[selectedIndex];
   const enabled = items.map((item) => !item.disabled);
-  // Usually the selected tab. A disabled selection cannot hold focus, so the
-  // stop moves to the first enabled tab and arrows start from there.
   const tabStop = rovingTabStop(selectedIndex, enabled);
 
   function onKeyDown(event: JSX.TargetedKeyboardEvent<HTMLDivElement>) {

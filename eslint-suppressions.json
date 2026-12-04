@@ -1,0 +1,12 @@
+{
+  "src/components/Toast.tsx": {
+    "no-restricted-globals": {
+      "count": 1
+    }
+  },
+  "src/components/Tooltip.tsx": {
+    "no-restricted-globals": {
+      "count": 2
+    }
+  }
+}
