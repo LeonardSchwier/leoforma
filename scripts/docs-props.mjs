@@ -1,8 +1,3 @@
-// Fills the props tables in docs/components/*.md from the TypeScript types in
-// src/, so the documentation cannot drift from the code.
-//   node scripts/docs-props.mjs          rewrite the tables
-//   node scripts/docs-props.mjs --check  exit 1 if any table is out of date
-// A table sits between `<!-- props:TypeName -->` and `<!-- /props -->`.
 import { readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -27,7 +22,18 @@ const exported = new Map(
 const cell = (text) => text.replace(/\s+/g, " ").replace(/\|/g, "\\|").trim();
 const code = (text) => `\`${cell(text).replace(/`/g, "")}\``;
 
-function table(name) {
+function notesByProp(existingTable) {
+  const notes = new Map();
+  for (const line of existingTable.split("\n")) {
+    const cells = line.split(/(?<!\\)\|/).slice(1, -1).map((part) => part.trim());
+    const prop = /^`([^`]+)`$/.exec(cells[0] ?? "");
+    if (prop && cells.length === 4) notes.set(prop[1], cells[3]);
+  }
+  return notes;
+}
+
+function table(name, existingTable) {
+  const notes = notesByProp(existingTable);
   const symbol = exported.get(name);
   if (!symbol) throw new Error(`${name} is not exported from src/index.ts`);
   const resolved = symbol.flags & ts.SymbolFlags.Alias ? checker.getAliasedSymbol(symbol) : symbol;
@@ -45,8 +51,8 @@ function table(name) {
       ? decl.type.getText()
       : checker.typeToString(checker.getTypeOfSymbol(prop), undefined, ts.TypeFormatFlags.NoTruncation);
     const required = !(prop.flags & ts.SymbolFlags.Optional);
-    const doc = ts.displayPartsToString(prop.getDocumentationComment(checker));
-    return `| ${code(prop.name)} | ${code(typeText)} | ${required ? "yes" : "no"} | ${cell(doc)} |`;
+    const note = notes.get(prop.name) ?? "";
+    return `| ${code(prop.name)} | ${code(typeText)} | ${required ? "yes" : "no"} | ${note} |`;
   });
   return ["| Prop | Type | Required | Notes |", "| --- | --- | --- | --- |", ...rows].join("\n");
 }
@@ -56,8 +62,8 @@ for (const file of readdirSync(docsDir).filter((f) => f.endsWith(".md"))) {
   const path = join(docsDir, file);
   const before = readFileSync(path, "utf8");
   const after = before.replace(
-    /<!-- props:(\w+) -->\n[\s\S]*?<!-- \/props -->/g,
-    (_, name) => `<!-- props:${name} -->\n${table(name)}\n<!-- /props -->`,
+    /<!-- props:(\w+) -->\n([\s\S]*?)<!-- \/props -->/g,
+    (_, name, existingTable) => `<!-- props:${name} -->\n${table(name, existingTable)}\n<!-- /props -->`,
   );
   if (after !== before) {
     stale += 1;

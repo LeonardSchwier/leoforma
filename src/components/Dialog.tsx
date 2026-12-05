@@ -24,7 +24,6 @@ export interface DialogProps {
   role?: DialogRole;
   size?: DialogSize;
   className?: string;
-  /** Extra class on the backdrop, for host-specific placement. */
   backdropClassName?: string;
   closeOnEscape?: boolean;
   closeOnBackdrop?: boolean;
@@ -33,8 +32,6 @@ export interface DialogProps {
   onDismiss: (reason: DialogDismissReason) => void;
 }
 
-/** Where the trap must send focus for this Tab press, or null when the
- * browser's own move already stays inside the dialog. */
 function tabWrapTarget(
   surface: HTMLElement,
   stops: readonly HTMLElement[],
@@ -49,9 +46,6 @@ function tabWrapTarget(
     if (backwards) return index === 0 ? last : null;
     return index === stops.length - 1 ? first : null;
   }
-  // Focus is on something that is not a tab stop: the surface itself, a
-  // roving-tabindex option, a menu item. The browser steps to the neighbouring
-  // stop, so wrap only when there is none in that direction.
   const direction = backwards
     ? Node.DOCUMENT_POSITION_PRECEDING
     : Node.DOCUMENT_POSITION_FOLLOWING;
@@ -62,8 +56,6 @@ function tabWrapTarget(
   return backwards ? last : first;
 }
 
-/** A modal dialog with a focus trap, Escape handling that respects stacking,
- * focus restoration, and a body scroll lock. Mount to open, unmount to close. */
 export function Dialog({
   title,
   description,
@@ -93,8 +85,6 @@ export function Dialog({
   const titleId = `${idRef.current}-title`;
   const descriptionId = description ? `${idRef.current}-description` : undefined;
 
-  // Layout effect so focus moves before paint: a screen reader never lands on
-  // the page behind the dialog.
   useLayoutEffect(() => {
     const surface = surfaceRef.current;
     if (!surface) return;
@@ -113,24 +103,11 @@ export function Dialog({
 
     function onDocumentKeyDown(event: KeyboardEvent) {
       if (!isTopmostOverlay(instanceId)) return;
-      // While an input method is composing, Escape cancels the composition and
-      // Tab picks a candidate; neither is meant for the dialog.
       if (isImeKeyPress(event)) return;
       const current = surfaceRef.current;
       if (event.key === "Escape") {
-        // An open Menu inside this dialog owns Escape: it closes itself,
-        // returns focus to its trigger and stops the event, and the next Escape
-        // reaches the dialog. Only the library's own Menu is matched (it renders
-        // inline and carries data-ds-menu), because a foreign role="menu" may
-        // not handle Escape at all and would make the dialog impossible to
-        // close from the keyboard. Making Menu an overlay stack entry would be
-        // the more general fix, but it changes what a host's back handler sees.
         const menu = (event.target as Element | null)?.closest?.("[data-ds-menu]");
         if (menu && current?.contains(menu)) return;
-        // A tooltip showing inside the dialog takes the first Escape (WCAG
-        // 1.4.13, dismissible), so a keyboard user who only meant to hide it does
-        // not lose the dialog and what they typed in it. The next Escape reaches
-        // the dialog. Tooltips outside it, behind the modal, are left alone.
         if (current && dismissShowingTooltipsWithin(current)) {
           event.preventDefault();
           event.stopPropagation();

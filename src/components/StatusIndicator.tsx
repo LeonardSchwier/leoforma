@@ -17,17 +17,12 @@ export interface StatusIndicatorProps {
   children: ComponentChildren;
   variant?: StatusIndicatorVariant;
   size?: StatusIndicatorSize;
-  /** Makes changes to the text announced: "polite" as a status, "assertive"
-   * as an alert. */
   live?: StatusIndicatorLive;
-  /** Overrides the variant's icon; `false` shows none. */
   icon?: IconName | false;
   title?: string;
   className?: string;
 }
 
-/** Compact operational status. The text is always visible; icon and color only
- * reinforce it. */
 export function StatusIndicator({
   children,
   variant = "neutral",

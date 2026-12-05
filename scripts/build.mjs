@@ -1,6 +1,3 @@
-// Builds dist/: compiled ESM and types with tsc, then tokens.css and
-// tokens.json generated from the compiled token module, plus the hand-written
-// stylesheets and the bundled fonts with their license files.
 import { execFileSync } from "node:child_process";
 import {
   cpSync,
@@ -26,8 +23,6 @@ execFileSync(
   { stdio: "inherit" },
 );
 
-// tsc keeps extensionless specifiers. Rewriting them makes dist/ valid native
-// ESM, so a consumer's Node based test runner can load it as well as a bundler.
 function fixSpecifiers(dir) {
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
     const path = join(dir, entry.name);

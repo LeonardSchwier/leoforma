@@ -2,16 +2,6 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 
-/**
- * Windows High Contrast (forced-colors) replaces every author color with a
- * system color and drops background images and shadows. A state that is only
- * shown by a background fill disappears: a Switch is an empty pill whether on or
- * off, a pressed toggle looks like an unpressed one, and every tab keeps an
- * underline. jsdom cannot render forced colors, so this test reads the
- * stylesheet and requires an explicit `forced-colors: active` rule, written with
- * system colors (which the browser keeps), for each state selector.
- */
-
 const css = readFileSync(join(__dirname, "../src/styles/components.css"), "utf8").replace(
   /\/\*[\s\S]*?\*\//g,
   "",
@@ -44,7 +34,6 @@ function parseRules(block: string): Rule[] {
   return rules;
 }
 
-/** The body of each `@media (forced-colors: active)` block, by brace matching. */
 function mediaBlocks(source: string, query: RegExp): string[] {
   const blocks: string[] = [];
   for (const match of source.matchAll(query)) {
@@ -64,19 +53,14 @@ function mediaBlocks(source: string, query: RegExp): string[] {
 const forcedBlocks = mediaBlocks(css, /@media\s*\(\s*forced-colors\s*:\s*active\s*\)\s*\{/g);
 const forcedRules = forcedBlocks.flatMap(parseRules);
 
-// Everything outside the forced-colors blocks.
 const baseCss = forcedBlocks.reduce((rest, block) => rest.replace(block, ""), css);
 const baseRules = parseRules(baseCss);
 
-/** [selector, property, system color keyword the rule must set]. */
 const REQUIRED: [string, string, string][] = [
-  // Switch: the knob, the checked track and the checked knob must all differ.
   [".ds-switch-input::before", "background", "CanvasText"],
   [".ds-switch-input:checked", "background", "Highlight"],
   [".ds-switch-input:checked", "border-color", "Highlight"],
   [".ds-switch-input:checked::before", "background", "HighlightText"],
-  // A busy (loading) button is focusable, so it is not natively disabled and the
-  // browser does not gray it: restate it, as a disabled one would look.
   ['.ds-btn[aria-busy="true"]:not(:disabled)', "color", "GrayText"],
   ['.ds-btn[aria-busy="true"]:not(:disabled)', "border-color", "GrayText"],
   [
@@ -84,24 +68,16 @@ const REQUIRED: [string, string, string][] = [
     "color",
     "GrayText",
   ],
-  // Toggle IconButton: pressed must not look like unpressed. The fill carries
-  // text, so the element opts out of forced-color-adjust (see the backplate
-  // test below) and restates the focus ring, which then keeps its authored color.
   [".ds-icon-btn-active", "forced-color-adjust", "none"],
   [".ds-icon-btn-active", "background", "Highlight"],
   [".ds-icon-btn-active", "color", "HighlightText"],
   [".ds-icon-btn-active:focus-visible", "outline-color", "Highlight"],
-  // Tabs: forced colors turn the transparent underline into a visible one, so
-  // the unselected tab hides it and the selected tab shows it.
   [".ds-tab", "border-bottom-color", "Canvas"],
   ['.ds-tab[aria-selected="true"]', "border-bottom-color", "Highlight"],
-  // SegmentedControl: selection otherwise rests on a background and weight.
   ['.ds-segmented-option[aria-checked="true"]', "forced-color-adjust", "none"],
   ['.ds-segmented-option[aria-checked="true"]', "background", "Highlight"],
   ['.ds-segmented-option[aria-checked="true"]', "color", "HighlightText"],
   ['.ds-segmented-option[aria-checked="true"]', "border-right-color", "CanvasText"],
-  // The focus ring is inset (negative offset) and forced colors paint it in
-  // Highlight, the same color as the selected fill, so it must switch.
   [
     '.ds-segmented-option[aria-checked="true"]:focus-visible',
     "outline-color",
@@ -136,13 +112,10 @@ const COLOR_PROPERTIES = new Set([
   "outline-color",
 ]);
 
-/** Selectors that show a state (selected, checked, pressed, active) in the base
- * stylesheet. A new one must get a forced-colors rule too. */
 const STATE_SELECTOR =
   /\[aria-(selected|checked|pressed)="true"\]|:checked|-active(?![\w-])/;
 
 function forcedValue(selector: string, property: string): string | undefined {
-  // The last matching rule wins, as in the cascade.
   return forcedRules
     .filter((rule) => rule.selectors.includes(selector))
     .map((rule) => rule.declarations.get(property))
@@ -166,7 +139,6 @@ describe("forced-colors (Windows High Contrast)", () => {
         baseRules.flatMap((rule) => rule.selectors).filter((s) => STATE_SELECTOR.test(s)),
       ),
     ];
-    // The guard is only meaningful if it sees the states that exist today.
     expect(stateSelectors).toEqual(
       expect.arrayContaining([
         ".ds-icon-btn-active",
@@ -176,8 +148,6 @@ describe("forced-colors (Windows High Contrast)", () => {
         '.ds-segmented-option[aria-checked="true"]',
       ]),
     );
-    // Covered means a forced-colors rule for the selector that actually sets a
-    // color property: a rule that only changes the cursor restates nothing.
     const covered = new Set(
       forcedRules
         .filter((rule) => [...rule.declarations.keys()].some((p) => COLOR_PROPERTIES.has(p)))
@@ -188,10 +158,6 @@ describe("forced-colors (Windows High Contrast)", () => {
   });
 
   it("opts out of forced-color-adjust wherever text sits on a Highlight fill", () => {
-    // Chromium paints a Canvas-colored backplate behind text on an author fill
-    // unless the element opts out, and HighlightText on that backplate is
-    // white on white: the label vanishes. Verified in Chromium with
-    // forcedColors: "active".
     const textOnFill = forcedRules.filter(
       (rule) => rule.declarations.get("color") === "HighlightText",
     );

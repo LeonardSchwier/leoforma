@@ -11,7 +11,6 @@ export interface SegmentedOption<V extends string> {
 }
 
 export interface SegmentedControlProps<V extends string> {
-  /** Accessible name of the group. */
   label: string;
   options: readonly SegmentedOption<V>[];
   value: V;
@@ -19,8 +18,6 @@ export interface SegmentedControlProps<V extends string> {
   className?: string;
 }
 
-/** A single-select radio group: selection shows through weight and surface,
- * not color alone. */
 export function SegmentedControl<V extends string>({
   label,
   options,
@@ -31,8 +28,6 @@ export function SegmentedControl<V extends string>({
   const groupRef = useRef<HTMLDivElement>(null);
   const selectedIndex = options.findIndex((option) => option.value === value);
   const enabled = options.map((option) => !option.disabled);
-  // The selected option, or the first enabled one when the value matches
-  // nothing or the match is disabled, so the group always has a reachable stop.
   const tabStop = rovingTabStop(selectedIndex, enabled);
 
   function onKeyDown(event: JSX.TargetedKeyboardEvent<HTMLDivElement>) {
