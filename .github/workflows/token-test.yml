@@ -1,0 +1,27 @@
+name: Token test
+on:
+  pull_request:
+    paths: [.github/workflows/token-test.yml]
+permissions:
+  contents: read
+jobs:
+  token:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          GH_TOKEN: ${{ secrets.FACTORY_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -eu
+          if [ -z "$GH_TOKEN" ]; then echo "FACTORY_TOKEN is empty"; exit 1; fi
+          echo "token length: ${#GH_TOKEN}, prefix: ${GH_TOKEN:0:11}"
+          gh api user -q '"authenticated as \(.login)"'
+          for r in leotheca leoposta leoforma; do
+            echo "$r actions runs: $(gh api "repos/LeonardSchwier/$r/actions/runs?per_page=1" -q .total_count)"
+            echo "$r issues readable: $(gh api "repos/LeonardSchwier/$r/issues?per_page=1&state=all" -q length)"
+            echo "$r pulls readable: $(gh api "repos/LeonardSchwier/$r/pulls?per_page=1&state=all" -q length)"
+          done
+          sha=$(gh api "repos/$REPO/git/ref/heads/main" -q .object.sha)
+          gh api -X POST "repos/$REPO/git/refs" -f ref=refs/heads/factory-token-write-test -f sha="$sha" -q '"created \(.ref)"'
+          gh api -X DELETE "repos/$REPO/git/refs/heads/factory-token-write-test"
+          echo "contents write ok"
