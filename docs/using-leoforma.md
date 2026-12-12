@@ -5,7 +5,7 @@
 Leoforma is not on npm. Install a release tarball (details and hash check in [releases](releases.md)):
 
 ```sh
-npm install --save-exact https://github.com/LeonardSchwier/leoforma/releases/download/v0.2.0/leonardschwier-leoforma-0.2.0.tgz
+npm install --save-exact https://github.com/LeonardSchwier/leoforma/releases/download/v0.3.0/leonardschwier-leoforma-0.3.0.tgz
 npm install preact   # peer dependency, >=10.25.0 <12
 ```
 
