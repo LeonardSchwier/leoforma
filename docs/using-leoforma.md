@@ -75,7 +75,7 @@ import { Button, Dialog } from "@leonardschwier/leoforma";
 <html data-theme="dark" data-palette="nordic">
 ```
 
-Leave `data-theme` off to follow the operating system. Use `data-palette="adwaita"` for the GNOME look (it uses the system font, Adwaita Sans where installed, and ships no font file). Leave `data-palette` off for Folio. Change either at runtime with `document.documentElement.setAttribute(...)`; no re-render is needed.
+Leave `data-theme` off to follow the operating system. Use `data-palette="adwaita"` for the GNOME look (it uses the system font, Adwaita Sans where installed, and ships no font file). Leave `data-palette` off for Folio. Change either at runtime with `document.documentElement.setAttribute(...)`; no re-render is needed. A desktop shell can drive mode, accent, motion and fonts for you with `applyShellAppearance`; see [shell.md](shell.md).
 
 ## 5. Use tokens in your own CSS
 
