@@ -1,7 +1,7 @@
 {
   "name": "@leonardschwier/leoforma",
   "version": "0.2.0",
-  "description": "Leoforma: design tokens and thin, accessible Preact components (Folio and Nordic themes) shared by the Leo apps.",
+  "description": "Leoforma: design tokens and thin, accessible Preact components (Folio, Nordic and Adwaita themes) shared by the Leo apps.",
   "license": "MIT",
   "author": "Leonard Schwier",
   "repository": {

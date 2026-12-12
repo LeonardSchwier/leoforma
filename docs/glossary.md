@@ -10,6 +10,7 @@
 | Folio | The default theme: warm and editorial, cream paper, ink navy, a gold ribbon. |
 | Mode | Light or dark. Selected by `data-theme`; absent follows the operating system. |
 | Nordic | The second theme, selected with `data-palette="nordic"`. |
+| Adwaita | The third theme, selected with `data-palette="adwaita"`: a GNOME / libadwaita look (grey sidebar surfaces, flat panes, compact bordered buttons, blue accent). Uses the system font. |
 | Overlay | A surface above the page: `Dialog`, `Sheet` (and the popups of `Menu` and `Tooltip`). Modal ones register in the overlay stack. |
 | Overlay stack | `src/components/overlayStack.ts`: the list of open modal surfaces, so Escape or a host's back button closes only the topmost, and scroll lock survives nested dialogs. |
 | Palette | Synonym for theme in the attribute name `data-palette`. |
