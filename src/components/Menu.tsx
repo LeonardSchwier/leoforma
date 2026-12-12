@@ -1,6 +1,12 @@
 import type { ComponentChildren, JSX } from "preact";
-import { useEffect, useLayoutEffect, useRef, useState } from "preact/hooks";
+import { useRef, useState } from "preact/hooks";
 import { cx } from "./cx";
+import {
+  useFocusMenuItem,
+  useGlobalListener,
+  useMenuPosition,
+  type MenuPosition,
+} from "./hooks";
 import { isPlainKeyPress, isTypingKeyPress } from "./keyboard";
 import { findTypeaheadMatch, TYPEAHEAD_RESET_MS } from "./typeahead";
 
@@ -28,12 +34,6 @@ export interface MenuProps {
   triggerClassName?: string;
 }
 
-interface PopupPosition {
-  left: number;
-  top: number;
-  maxHeight: number;
-}
-
 const VIEWPORT_GUTTER = 8;
 const TRIGGER_GAP = 4;
 let menuCounter = 0;
@@ -42,6 +42,35 @@ function enabledItems(menu: HTMLElement): HTMLButtonElement[] {
   return Array.from(
     menu.querySelectorAll<HTMLButtonElement>('[role="menuitem"]:not(:disabled)'),
   );
+}
+
+function computePosition(
+  triggerRect: DOMRect,
+  menuRect: DOMRect,
+  align: MenuAlign,
+): MenuPosition {
+  const maxHeight = Math.max(0, window.innerHeight - VIEWPORT_GUTTER * 2);
+  const fittedHeight = Math.min(menuRect.height, maxHeight);
+
+  const rawLeft =
+    align === "end" ? triggerRect.right - menuRect.width : triggerRect.left;
+  const left = Math.min(
+    Math.max(VIEWPORT_GUTTER, rawLeft),
+    Math.max(VIEWPORT_GUTTER, window.innerWidth - VIEWPORT_GUTTER - menuRect.width),
+  );
+
+  const belowTop = triggerRect.bottom + TRIGGER_GAP;
+  const aboveTop = triggerRect.top - TRIGGER_GAP - fittedHeight;
+  const roomBelow = window.innerHeight - VIEWPORT_GUTTER - belowTop;
+  const roomAbove = triggerRect.top - VIEWPORT_GUTTER - TRIGGER_GAP;
+  const preferredTop =
+    roomBelow < fittedHeight && roomAbove > roomBelow ? aboveTop : belowTop;
+  const top = Math.min(
+    Math.max(VIEWPORT_GUTTER, preferredTop),
+    Math.max(VIEWPORT_GUTTER, window.innerHeight - VIEWPORT_GUTTER - fittedHeight),
+  );
+
+  return { left, top, maxHeight };
 }
 
 export function Menu({
@@ -55,9 +84,15 @@ export function Menu({
   triggerClassName,
 }: MenuProps): JSX.Element {
   const [open, setOpen] = useState(false);
-  const [position, setPosition] = useState<PopupPosition | null>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
+  const [position, clearPosition] = useMenuPosition(
+    open,
+    align,
+    triggerRef,
+    menuRef,
+    computePosition,
+  );
   const focusEdgeRef = useRef<"first" | "last">("first");
   const typeaheadRef = useRef({ buffer: "", at: 0 });
   const swallowSpaceUpRef = useRef(false);
@@ -75,7 +110,7 @@ export function Menu({
   function close(restoreFocus: boolean) {
     resetTypeahead();
     setOpen(false);
-    setPosition(null);
+    clearPosition();
     if (restoreFocus) triggerRef.current?.focus();
   }
 
@@ -86,72 +121,23 @@ export function Menu({
     setOpen(true);
   }
 
-  useLayoutEffect(() => {
-    if (!open || !triggerRef.current || !menuRef.current) return;
-    const triggerRect = triggerRef.current.getBoundingClientRect();
-    const menuRect = menuRef.current.getBoundingClientRect();
-    const maxHeight = Math.max(0, window.innerHeight - VIEWPORT_GUTTER * 2);
-    const fittedHeight = Math.min(menuRect.height, maxHeight);
-
-    const rawLeft =
-      align === "end" ? triggerRect.right - menuRect.width : triggerRect.left;
-    const left = Math.min(
-      Math.max(VIEWPORT_GUTTER, rawLeft),
-      Math.max(VIEWPORT_GUTTER, window.innerWidth - VIEWPORT_GUTTER - menuRect.width),
-    );
-
-    const belowTop = triggerRect.bottom + TRIGGER_GAP;
-    const aboveTop = triggerRect.top - TRIGGER_GAP - fittedHeight;
-    const roomBelow = window.innerHeight - VIEWPORT_GUTTER - belowTop;
-    const roomAbove = triggerRect.top - VIEWPORT_GUTTER - TRIGGER_GAP;
-    const preferredTop =
-      roomBelow < fittedHeight && roomAbove > roomBelow ? aboveTop : belowTop;
-    const top = Math.min(
-      Math.max(VIEWPORT_GUTTER, preferredTop),
-      Math.max(VIEWPORT_GUTTER, window.innerHeight - VIEWPORT_GUTTER - fittedHeight),
-    );
-
-    setPosition({ left, top, maxHeight });
-  }, [align, open]);
-
   const positioned = position !== null;
-  useLayoutEffect(() => {
-    if (!open || !positioned || !menuRef.current) return;
-    const available = enabledItems(menuRef.current);
-    const target =
-      focusEdgeRef.current === "last"
-        ? available[available.length - 1]
-        : available[0];
-    target?.focus();
-  }, [open, positioned]);
+  useFocusMenuItem(menuRef, open && positioned, focusEdgeRef, enabledItems);
 
   const unavailable = disabled || items.length === 0;
-  useEffect(() => {
-    if (open && unavailable) close(false);
-  }, [open, unavailable]);
+  if (open && unavailable) close(false);
 
-  useEffect(() => {
-    if (!open) return;
-    function dismissOnPointer(event: PointerEvent) {
-      const target = event.target as Node | null;
-      if (
-        target &&
-        !triggerRef.current?.contains(target) &&
-        !menuRef.current?.contains(target)
-      ) {
-        close(false);
-      }
-    }
-    function dismissOnBlur() {
+  useGlobalListener("document", "pointerdown", (event) => {
+    const target = event.target as Node | null;
+    if (
+      target &&
+      !triggerRef.current?.contains(target) &&
+      !menuRef.current?.contains(target)
+    ) {
       close(false);
     }
-    document.addEventListener("pointerdown", dismissOnPointer);
-    window.addEventListener("blur", dismissOnBlur);
-    return () => {
-      document.removeEventListener("pointerdown", dismissOnPointer);
-      window.removeEventListener("blur", dismissOnBlur);
-    };
-  }, [open]);
+  }, { enabled: open });
+  useGlobalListener("window", "blur", () => close(false), { enabled: open });
 
   function typeAhead(
     event: JSX.TargetedKeyboardEvent<HTMLDivElement>,

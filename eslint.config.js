@@ -12,5 +12,5 @@ export default tseslint.config(
       globals: { console: "readonly", process: "readonly", URL: "readonly" },
     },
   },
-  ...factory({ timerModules: ["src/components/scheduler.ts"] }),
+  ...factory({ timerModules: ["src/components/scheduler.ts"], effectModules: ["src/components/hooks.ts"] }),
 );

@@ -1,13 +1,12 @@
 import type { ComponentChildren, JSX } from "preact";
-import { useEffect, useLayoutEffect, useRef } from "preact/hooks";
+import { useRef } from "preact/hooks";
 import { cx } from "./cx";
+import { useGlobalListener, useOverlayEntry, useScrollLock } from "./hooks";
 import { isImeKeyPress } from "./keyboard";
 import {
-  acquireScrollLock,
   focusableElements,
   isTopmostOverlay,
   nextOverlayId,
-  pushOverlay,
   type OverlayDismissReason,
 } from "./overlayStack";
 import { dismissShowingTooltipsWithin } from "./tooltipRegistry";
@@ -85,23 +84,19 @@ export function Dialog({
   const titleId = `${idRef.current}-title`;
   const descriptionId = description ? `${idRef.current}-description` : undefined;
 
-  useLayoutEffect(() => {
-    const surface = surfaceRef.current;
-    if (!surface) return;
-    const instanceId = idRef.current!;
-    const popOverlay = pushOverlay({
-      id: instanceId,
-      isDismissible: () => closeOnEscapeRef.current,
-      dismiss: (reason) => dismissRef.current(reason),
-    });
-    const previouslyFocused = document.activeElement as HTMLElement | null;
-    const initial =
-      initialFocusTargetRef.current?.current ??
-      focusableElements(surface)[0] ??
-      surface;
-    initial.focus();
+  const instanceId = idRef.current;
+  useOverlayEntry(surfaceRef, {
+    id: instanceId,
+    isDismissible: () => closeOnEscapeRef.current,
+    dismiss: (reason) => dismissRef.current(reason),
+    initialFocusRef: () => initialFocusTargetRef.current,
+    restoreFocus: () => restoreFocusRef.current,
+  });
 
-    function onDocumentKeyDown(event: KeyboardEvent) {
+  useGlobalListener(
+    "document",
+    "keydown",
+    (event) => {
       if (!isTopmostOverlay(instanceId)) return;
       if (isImeKeyPress(event)) return;
       const current = surfaceRef.current;
@@ -136,19 +131,11 @@ export function Dialog({
         event.preventDefault();
         target.focus();
       }
-    }
+    },
+    { capture: true },
+  );
 
-    document.addEventListener("keydown", onDocumentKeyDown, true);
-    return () => {
-      document.removeEventListener("keydown", onDocumentKeyDown, true);
-      popOverlay();
-      if (restoreFocusRef.current && previouslyFocused?.isConnected) {
-        previouslyFocused.focus();
-      }
-    };
-  }, []);
-
-  useEffect(() => acquireScrollLock(), []);
+  useScrollLock();
 
   return (
     <div
