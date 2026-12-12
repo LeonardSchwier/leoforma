@@ -3,9 +3,9 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { themes } from "../src/tokens";
 
-const SECTION = "Adwaita theme (data-palette=\"adwaita\")";
+const SECTION = ':root[data-palette="adwaita"] {';
 const css = readFileSync(join(__dirname, "../src/styles/components.css"), "utf8");
-const section = css.slice(css.lastIndexOf("/*", css.indexOf(SECTION)));
+const section = css.slice(css.indexOf(SECTION));
 const built = (name: string) => readFileSync(join(__dirname, "../dist", name), "utf8");
 
 describe("Adwaita theme", () => {
