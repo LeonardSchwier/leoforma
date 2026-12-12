@@ -10,6 +10,7 @@
 | [docs/components](docs/components/README.md) | Props, keyboard and accessibility notes per component group |
 | [ARCHITECTURE.md](ARCHITECTURE.md) | How tokens, styles and components fit together (diagram) |
 | [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) | Licences of the bundled fonts and icons |
+| [docs/shell.md](docs/shell.md) | Shell contract: system appearance payload and `applyShellAppearance` |
 | [docs/design-principles.md](docs/design-principles.md) | Why it is built this way |
 | [docs/adr](docs/adr/README.md) | Architecture decision records |
 | [docs/releases.md](docs/releases.md) | Release integrity hashes and how to verify them |
