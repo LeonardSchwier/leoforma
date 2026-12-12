@@ -30,8 +30,9 @@ const theme = params.get("theme");
 if (theme === "light" || theme === "dark") {
   document.documentElement.setAttribute("data-theme", theme);
 }
-const palette = params.get("palette");
-if (palette) document.documentElement.setAttribute("data-palette", palette);
+// The gallery shows the Adwaita theme unless ?palette=folio or ?palette=nordic asks otherwise.
+const palette = params.get("palette") ?? "adwaita";
+if (palette !== "folio") document.documentElement.setAttribute("data-palette", palette);
 const only = params.get("only");
 
 const noop = () => {};
@@ -181,6 +182,7 @@ function Overlay() {
   if (only === "dialog") {
     return open ? (
       <Dialog
+        size="sm"
         title="Remove this book?"
         description="It will leave your shelf but your notes stay."
         actions={
@@ -226,6 +228,7 @@ function Overlay() {
         <Menu
           label="Book actions"
           trigger="Actions"
+          triggerClassName="ds-btn ds-btn-secondary ds-btn-md"
           items={[
             { id: "edit", label: "Edit", icon: <Icon name="check" size={16} />, onSelect: noop },
             { id: "share", label: "Share", onSelect: noop, disabled: true, disabledReason: "Sharing is off" },
@@ -236,7 +239,7 @@ function Overlay() {
     );
   }
   return (
-    <div style="padding:60px 20px">
+    <div style="padding:60px 120px">
       <Tooltip content="Adds the book to your shelf">
         <Button>Add book</Button>
       </Tooltip>
