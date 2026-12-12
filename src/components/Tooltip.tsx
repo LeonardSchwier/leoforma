@@ -1,9 +1,8 @@
 import { cloneElement, isValidElement } from "preact";
 import type { HTMLAttributes, JSX, TargetedFocusEvent, TargetedMouseEvent, VNode } from "preact";
-import { useLayoutEffect, useRef, useState } from "preact/hooks";
+import { useRef, useState } from "preact/hooks";
 import { isImeKeyPress } from "./keyboard";
-import { schedule, type CancelScheduled } from "./scheduler";
-import { registerShowingTooltip } from "./tooltipRegistry";
+import { useGlobalListener, useShowingTooltip, useTimer } from "./hooks";
 
 export type TooltipPlacement = "top" | "bottom" | "left" | "right";
 
@@ -31,7 +30,7 @@ export function Tooltip({
   children,
 }: TooltipProps): JSX.Element {
   const [open, setOpen] = useState(false);
-  const timerRef = useRef<CancelScheduled | undefined>(undefined);
+  const timer = useTimer();
   const idRef = useRef<string | undefined>(undefined);
   if (!idRef.current) {
     tooltipCounter += 1;
@@ -45,10 +44,7 @@ export function Tooltip({
   const anchorRef = useRef<HTMLSpanElement>(null);
   const focusOpenedRef = useRef(false);
 
-  function clearTimer() {
-    timerRef.current?.();
-    timerRef.current = undefined;
-  }
+  const clearTimer = timer.clear;
 
   function heldOpenByKeyboardFocus(): boolean {
     const trigger = triggerRef.current;
@@ -64,40 +60,26 @@ export function Tooltip({
     clearTimer();
     if (!openRef.current) return;
     if (heldOpenByKeyboardFocus()) return;
-    timerRef.current = schedule(() => {
-      timerRef.current = undefined;
+    timer.start(() => {
       focusOpenedRef.current = false;
       setOpen(false);
     }, HOVER_GRACE_MS);
   }
 
-  useLayoutEffect(() => clearTimer, []);
-
-  useLayoutEffect(() => {
-    function onDocumentKeyDown(event: KeyboardEvent) {
-      if (event.key === "Escape" && !isImeKeyPress(event) && openRef.current) {
-        clearTimer();
-        focusOpenedRef.current = false;
-        setOpen(false);
-      }
+  useGlobalListener("document", "keydown", (event) => {
+    if (event.key === "Escape" && !isImeKeyPress(event) && openRef.current) {
+      clearTimer();
+      focusOpenedRef.current = false;
+      setOpen(false);
     }
-    document.addEventListener("keydown", onDocumentKeyDown);
-    return () => document.removeEventListener("keydown", onDocumentKeyDown);
-  }, []);
+  });
 
   const showing = open && active;
-  useLayoutEffect(() => {
-    const anchor = anchorRef.current;
-    if (!showing || !anchor) return;
-    return registerShowingTooltip({
-      anchor,
-      dismiss: () => {
-        clearTimer();
-        focusOpenedRef.current = false;
-        setOpen(false);
-      },
-    });
-  }, [showing]);
+  useShowingTooltip(anchorRef, showing, () => {
+    clearTimer();
+    focusOpenedRef.current = false;
+    setOpen(false);
+  });
 
   if (!isValidElement(children)) {
     return children as unknown as JSX.Element;
@@ -114,8 +96,7 @@ export function Tooltip({
       triggerRef.current = event.currentTarget;
       clearTimer();
       if (openRef.current) return;
-      timerRef.current = schedule(() => {
-        timerRef.current = undefined;
+      timer.start(() => {
         setOpen(true);
       }, delay);
     },
