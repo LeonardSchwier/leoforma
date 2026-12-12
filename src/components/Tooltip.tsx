@@ -2,6 +2,7 @@ import { cloneElement, isValidElement } from "preact";
 import type { JSX, VNode } from "preact";
 import { useEffect, useLayoutEffect, useRef, useState } from "preact/hooks";
 import { isImeKeyPress } from "./keyboard";
+import { schedule } from "./scheduler";
 import { registerShowingTooltip } from "./tooltipRegistry";
 
 export type TooltipPlacement = "top" | "bottom" | "left" | "right";
@@ -30,7 +31,7 @@ export function Tooltip({
   children,
 }: TooltipProps): JSX.Element {
   const [open, setOpen] = useState(false);
-  const timerRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const timerRef = useRef<(() => void) | undefined>(undefined);
   const idRef = useRef<string | undefined>(undefined);
   if (!idRef.current) {
     tooltipCounter += 1;
@@ -46,7 +47,7 @@ export function Tooltip({
 
   function clearTimer() {
     if (timerRef.current !== undefined) {
-      clearTimeout(timerRef.current);
+      timerRef.current();
       timerRef.current = undefined;
     }
   }
@@ -65,7 +66,7 @@ export function Tooltip({
     clearTimer();
     if (!openRef.current) return;
     if (heldOpenByKeyboardFocus()) return;
-    timerRef.current = setTimeout(() => {
+    timerRef.current = schedule(() => {
       timerRef.current = undefined;
       focusOpenedRef.current = false;
       setOpen(false);
@@ -115,7 +116,7 @@ export function Tooltip({
       triggerRef.current = event.currentTarget;
       clearTimer();
       if (openRef.current) return;
-      timerRef.current = setTimeout(() => {
+      timerRef.current = schedule(() => {
         timerRef.current = undefined;
         setOpen(true);
       }, delay);

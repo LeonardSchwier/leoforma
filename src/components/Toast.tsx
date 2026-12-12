@@ -1,6 +1,7 @@
 import type { ComponentChildren, JSX } from "preact";
 import { useEffect, useRef, useState } from "preact/hooks";
 import { Button } from "./Button";
+import { schedule } from "./scheduler";
 
 export type ToastTone = "neutral" | "success" | "warning" | "danger";
 
@@ -36,8 +37,7 @@ function Toast({
 
   useEffect(() => {
     if (toast.duration === undefined || paused) return;
-    const timer = setTimeout(() => dismissRef.current(toast.id), toast.duration);
-    return () => clearTimeout(timer);
+    return schedule(() => dismissRef.current(toast.id), toast.duration);
   }, [toast.id, toast.duration, paused]);
 
   return (
