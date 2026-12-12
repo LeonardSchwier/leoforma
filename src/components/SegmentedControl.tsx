@@ -1,4 +1,4 @@
-import type { ComponentChildren, JSX } from "preact";
+import type { ComponentChildren, JSX, TargetedKeyboardEvent } from "preact";
 import { useRef } from "preact/hooks";
 import { cx } from "./cx";
 import { isPlainKeyPress } from "./keyboard";
@@ -30,7 +30,7 @@ export function SegmentedControl<V extends string>({
   const enabled = options.map((option) => !option.disabled);
   const tabStop = rovingTabStop(selectedIndex, enabled);
 
-  function onKeyDown(event: JSX.TargetedKeyboardEvent<HTMLDivElement>) {
+  function onKeyDown(event: TargetedKeyboardEvent<HTMLDivElement>) {
     if (!isPlainKeyPress(event)) return;
     const next = nextRovingIndex(event.key, tabStop, enabled);
     if (next === null) return;
