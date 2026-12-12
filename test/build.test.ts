@@ -22,6 +22,20 @@ describe("build output", () => {
     expect(css).toContain(`--ds-space-4: ${tokens.space["4"]};`);
   });
 
+  it("emits Adwaita accent overrides for light and dark, and none for Folio or Nordic", () => {
+    const css = read("tokens.css");
+    for (const [name, modes] of Object.entries(themes.adwaita.accents ?? {})) {
+      const base = `:root[data-palette="adwaita"][data-accent="${name}"]`;
+      expect(css).toContain(`${base} {\n  --ds-color-accent: ${modes.light.accent};`);
+      expect(css).toContain(`${base}[data-theme="dark"] {\n  --ds-color-accent: ${modes.dark.accent};`);
+      expect(css).toContain(`${base}:not([data-theme="light"]) {\n    --ds-color-accent: ${modes.dark.accent};`);
+    }
+    expect(css).not.toContain(':root[data-accent=');
+    expect(css).not.toContain(':root[data-palette="nordic"][data-accent=');
+    expect(themes.folio.accents).toBeUndefined();
+    expect(themes.nordic.accents).toBeUndefined();
+  });
+
   it("selects themes through OS preference, data-theme, and data-palette", () => {
     const css = read("tokens.css");
     expect(css).toContain("@media (prefers-color-scheme: dark)");
