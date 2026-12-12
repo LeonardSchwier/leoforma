@@ -1,5 +1,5 @@
 import type { ComponentChildren, JSX } from "preact";
-import { useEffect, useLayoutEffect, useRef } from "preact/hooks";
+import { useLayoutEffect, useRef } from "preact/hooks";
 import { cx } from "./cx";
 import { isImeKeyPress } from "./keyboard";
 import {
@@ -148,7 +148,7 @@ export function Dialog({
     };
   }, []);
 
-  useEffect(() => acquireScrollLock(), []);
+  useLayoutEffect(() => acquireScrollLock(), []);
 
   return (
     <div
