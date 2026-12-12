@@ -119,7 +119,6 @@ function renderTokensCss() {
     );
     blocks.push(themeBlock(`:root${palette}[data-theme="dark"]`, theme, "dark"));
   }
-  // Last, and as specific as a theme scale, so a theme cannot lengthen motion.
   blocks.push(
     `@media (prefers-reduced-motion: reduce) {\n  :root,\n  :root[data-palette] {\n${reduced
       .map((line) => `  ${line}`)

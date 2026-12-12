@@ -713,12 +713,6 @@
   }
 }
 
-/*
- * Adwaita theme (data-palette="adwaita"). Shape, weight and surface treatment
- * for a GNOME / libadwaita look. Colours, radii, font and motion come from the
- * tokens; nothing here applies to Folio or Nordic. Every rule keeps the
- * specificity of one class plus the root attribute so a consumer can override.
- */
 :root[data-palette="adwaita"] {
   --adw-fill: color-mix(in srgb, var(--ds-color-text) 8%, var(--ds-color-raised));
   --adw-fill-hover: color-mix(in srgb, var(--ds-color-text) 13%, var(--ds-color-raised));
@@ -727,7 +721,6 @@
   --adw-flat-active: color-mix(in srgb, var(--ds-color-text) 16%, transparent);
   --adw-entry: color-mix(in srgb, var(--ds-color-text) 8%, transparent);
   --adw-trough: color-mix(in srgb, var(--ds-color-text) 18%, transparent);
-  /* The few fixed colours of the theme, named once. */
   --adw-osd-bg: #505053;
   --adw-osd-fg: #ffffff;
   --adw-osd-neutral: #b2b2b3;
@@ -755,7 +748,6 @@
   }
 }
 
-/* Buttons: compact, bordered, bold. */
 :root[data-palette="adwaita"] .ds-btn {
   letter-spacing: normal;
 }
@@ -789,7 +781,6 @@
 :root[data-palette="adwaita"] .ds-btn-primary:not(:disabled):where(:not([aria-busy="true"])):hover {
   border-color: transparent;
 }
-/* Destructive actions are tinted, not filled. */
 :root[data-palette="adwaita"] .ds-btn-danger {
   background: color-mix(in srgb, var(--ds-color-danger) 14%, var(--ds-color-raised));
   border-color: transparent;
@@ -814,7 +805,6 @@
   height: 34px;
 }
 
-/* Fields: filled, borderless entries like GtkEntry. */
 :root[data-palette="adwaita"] .ds-field-label {
   font-weight: var(--ds-font-weight-semibold);
 }
@@ -861,7 +851,6 @@
   transform: translateX(20px);
 }
 
-/* Tabs: flat rounded buttons. */
 :root[data-palette="adwaita"] .ds-tablist {
   border-bottom-color: var(--adw-line);
 }
@@ -872,7 +861,6 @@
   background: var(--adw-flat-hover);
 }
 
-/* Segmented control: a linked button group. */
 :root[data-palette="adwaita"] .ds-segmented {
   border-color: var(--adw-line);
 }
@@ -889,7 +877,6 @@
   background: color-mix(in srgb, var(--ds-color-text) 22%, var(--ds-color-raised));
 }
 
-/* Tooltip: dark OSD bubble. */
 :root[data-palette="adwaita"] .ds-tooltip {
   padding: 6px 10px;
   border-color: var(--adw-tooltip-line);
@@ -898,7 +885,6 @@
   box-shadow: none;
 }
 
-/* Menu: popover with rounded items. */
 :root[data-palette="adwaita"] .ds-menu {
   padding: 6px;
   border-color: transparent;
@@ -916,7 +902,6 @@
   background: color-mix(in srgb, var(--ds-color-text) 10%, transparent);
 }
 
-/* Dialog and sheet: floating, borderless, centred alert layout when small. */
 :root[data-palette="adwaita"] .ds-dialog-backdrop {
   background: var(--adw-scrim);
 }
@@ -953,7 +938,6 @@
   border-radius: var(--ds-radius-xl) var(--ds-radius-xl) 0 0;
 }
 
-/* Toast: dark pill at the bottom centre, tone shown as a dot. */
 :root[data-palette="adwaita"] .ds-toast-region {
   right: auto;
   left: 50%;
@@ -998,7 +982,6 @@
   background: color-mix(in srgb, var(--adw-osd-fg) 15%, transparent);
 }
 
-/* Badge: tinted pill, no outline. */
 :root[data-palette="adwaita"] .ds-badge {
   border-color: transparent;
   background: color-mix(in srgb, var(--ds-color-text) 10%, transparent);
@@ -1022,7 +1005,6 @@
   color: var(--ds-color-danger);
 }
 
-/* Card: shadow instead of an outline. */
 :root[data-palette="adwaita"] .ds-card {
   border-color: transparent;
   box-shadow: var(--ds-shadow-low);
