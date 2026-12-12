@@ -21,13 +21,13 @@ Accessibility: without `title` an icon is `aria-hidden`, for use inside a contro
 
 ## Icon sets
 
-The inline SVG shapes are the default set. A second set can be switched on for the whole page:
+The inline SVG shapes are the default set under Folio and Nordic. Under `data-palette="adwaita"` the Adwaita symbolic set is on by itself; for any other palette it can be switched on for the whole page:
 
 ```html
 <html data-icon-set="adwaita">
 ```
 
-Leoforma then shows 18 of the 28 icons (`close`, `chevronDown`, `chevronRight`, `menu`, `search`, `plus`, `moreHorizontal`, `check`, `folder`, `fileText`, `settings`, `helpCircle`, `warningTriangle`, `alertCircle`, `panelRight`, `columns`, `eye`, `task`) from the GNOME Adwaita symbolic icons. The other ten (`bookmark`, `bookmarkFilled`, `tag`, `graph`, `command`, `spinner`, `code`, `collections`, `outline`, `swapGroups`) have no Adwaita counterpart and keep their inline shape, so a page never shows a missing icon. The attribute is independent of `data-palette`: the Adwaita theme does not turn the set on by itself.
+Leoforma then shows 18 of the 28 icons (`close`, `chevronDown`, `chevronRight`, `menu`, `search`, `plus`, `moreHorizontal`, `check`, `folder`, `fileText`, `settings`, `helpCircle`, `warningTriangle`, `alertCircle`, `panelRight`, `columns`, `eye`, `task`) from the GNOME Adwaita symbolic icons. The other ten (`bookmark`, `bookmarkFilled`, `tag`, `graph`, `command`, `spinner`, `code`, `collections`, `outline`, `swapGroups`) have no Adwaita counterpart and keep their inline shape, so a page never shows a missing icon. `data-icon-set` always wins: with the Adwaita palette, any value other than `adwaita` (for example `data-icon-set="inline"`) keeps the inline shapes. Folio and Nordic output is unchanged.
 
 How it works: `Icon` renders `data-icon="<name>"`; `dist/icons.css` (also part of `styles.css`, and importable as `@leonardschwier/leoforma/icons.css`) hides the inline shape of a mapped icon and paints the set's file through a CSS mask in `currentColor`, so colour, size, `title` and `aria-hidden` behave as before. Forced colours show the icon in `CanvasText`. The files are loaded from `dist/icons/<set>/` relative to the stylesheet, so a bundler such as Vite copies or inlines them.
 
