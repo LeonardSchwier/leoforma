@@ -21,13 +21,13 @@
 Install the built tarball of a release tag. Release tags point at a commit that includes the built `dist/`, so the install needs no build step and works offline from the npm cache, on Windows and in sandboxed packagers. The lockfile pins the tarball integrity:
 
 ```sh
-npm install --save-exact https://codeload.github.com/LeonardSchwier/leoforma/tar.gz/refs/tags/v0.2.0
+npm install --save-exact https://codeload.github.com/LeonardSchwier/leoforma/tar.gz/refs/tags/v0.3.0
 ```
 
 The release also attaches the packed tarball (`npm pack` output), which is byte-stable for a given tag. Pin its sha512 integrity in the consumer lockfile:
 
 ```sh
-npm install --save-exact https://github.com/LeonardSchwier/leoforma/releases/download/v0.2.0/leonardschwier-leoforma-0.2.0.tgz
+npm install --save-exact https://github.com/LeonardSchwier/leoforma/releases/download/v0.3.0/leonardschwier-leoforma-0.3.0.tgz
 ```
 
 ```ts
@@ -35,7 +35,7 @@ import { Button } from "@leonardschwier/leoforma";
 import "@leonardschwier/leoforma/styles.css"; // tokens, fonts, component styles
 ```
 
-The v0.2.0 tarball has the sha512 integrity `sha512-ikiXafXbfdjN3eluJ09LHq2eakOikf0Pzmk0ANSAgbYcGox0m8YoWr8sOOPp/Y22OkrARPqUs62hkr4o4b958g==`; [docs/releases.md](docs/releases.md) shows how to recompute it.
+The v0.3.0 tarball has the sha512 integrity `sha512-h9VB4jddzY3/37bJTE0vtzch6FfYATC/C845blga7oBKvpnS0VfkYKz/aKaMtRj4VL54Y1nPD83Kxtv9LaRl6A==`; [docs/releases.md](docs/releases.md) shows how to recompute it.
 
 Other entry points: `/tokens`, `/tokens.json`, `/tokens.css`, `/fonts.css`, `/components.css`. `preact` is a peer dependency. The package is not published to npm.
 
