@@ -41,11 +41,11 @@ describe("build output", () => {
     }
   });
 
-  it("references no remote resource and only bundled font files", () => {
-    for (const file of ["tokens.css", "fonts.css", "components.css", "styles.css"]) {
+  it("references no remote resource and only bundled font and icon files", () => {
+    for (const file of ["tokens.css", "fonts.css", "components.css", "icons.css", "styles.css"]) {
       const urls = [...read(file).matchAll(/url\(\s*["']?([^"')]+)/g)].map((m) => m[1]!);
       for (const url of urls) {
-        expect(url).toMatch(/^\.\/fonts\//);
+        expect(url).toMatch(/^\.\/(fonts|icons)\//);
         expect(existsSync(join(dist, url))).toBe(true);
       }
       expect(read(file)).not.toMatch(/@import|https?:\/\//);
@@ -57,6 +57,12 @@ describe("build output", () => {
     for (const family of ["Figtree", "Literata", "SourceCodePro"]) {
       expect(files.some((f) => f.startsWith(`${family}-LICENSE`))).toBe(true);
     }
+  });
+
+  it("ships the icon licences and files that icons.css points to", () => {
+    const files = readdirSync(join(dist, "icons/adwaita"));
+    expect(files).toEqual(expect.arrayContaining(["COPYING", "COPYING_CCBYSA3", "COPYING_LGPL", "NOTICE.md"]));
+    expect(read("styles.css")).toContain(read("icons.css"));
   });
 
   it("keeps preact the only runtime import", () => {

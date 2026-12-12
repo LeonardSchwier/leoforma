@@ -22,7 +22,8 @@
   ],
   "files": [
     "dist",
-    "LICENSE"
+    "LICENSE",
+    "THIRD-PARTY-NOTICES.md"
   ],
   "types": "./dist/index.d.ts",
   "module": "./dist/index.js",
@@ -39,6 +40,7 @@
     "./tokens.css": "./dist/tokens.css",
     "./fonts.css": "./dist/fonts.css",
     "./components.css": "./dist/components.css",
+    "./icons.css": "./dist/icons.css",
     "./styles.css": "./dist/styles.css",
     "./package.json": "./package.json"
   },

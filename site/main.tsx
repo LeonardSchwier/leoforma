@@ -32,6 +32,8 @@ if (theme === "light" || theme === "dark") {
 }
 const palette = params.get("palette") ?? "adwaita";
 if (palette !== "folio") document.documentElement.setAttribute("data-palette", palette);
+const iconSet = params.get("icons");
+if (iconSet) document.documentElement.setAttribute("data-icon-set", iconSet);
 const only = params.get("only");
 
 const noop = () => {};
