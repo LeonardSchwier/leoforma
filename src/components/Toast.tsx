@@ -1,6 +1,7 @@
 import type { ComponentChildren, JSX } from "preact";
-import { useEffect, useRef, useState } from "preact/hooks";
+import { useRef, useState } from "preact/hooks";
 import { Button } from "./Button";
+import { useTimeout } from "./hooks";
 
 export type ToastTone = "neutral" | "success" | "warning" | "danger";
 
@@ -34,11 +35,11 @@ function Toast({
   const [focused, setFocused] = useState(false);
   const paused = hovered || focused;
 
-  useEffect(() => {
-    if (toast.duration === undefined || paused) return;
-    const timer = setTimeout(() => dismissRef.current(toast.id), toast.duration);
-    return () => clearTimeout(timer);
-  }, [toast.id, toast.duration, paused]);
+  useTimeout(
+    () => dismissRef.current(toast.id),
+    paused ? undefined : toast.duration,
+    toast.id,
+  );
 
   return (
     <div
