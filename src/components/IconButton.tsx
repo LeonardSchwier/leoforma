@@ -1,11 +1,11 @@
-import type { ComponentChildren, JSX } from "preact";
+import type { ButtonHTMLAttributes, ComponentChildren, JSX } from "preact";
 import { Spinner } from "./Spinner";
 import { cx } from "./cx";
 
 export type IconButtonSize = "sm" | "md";
 
 export interface IconButtonProps extends Omit<
-  JSX.ButtonHTMLAttributes<HTMLButtonElement>,
+  ButtonHTMLAttributes<HTMLButtonElement>,
   "size" | "label" | "aria-label" | "title" | "loading" | "icon"
 > {
   icon: ComponentChildren;
