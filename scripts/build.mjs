@@ -80,10 +80,10 @@ function highContrastBlocks(palette, theme) {
   ];
 }
 
-function accentBlocks(palette, theme) {
+function accentBlocks(palette, theme, source = theme.accents, extra = "") {
   const blocks = [];
-  for (const [name, modes] of Object.entries(theme.accents ?? {})) {
-    const base = `:root${palette}[data-accent="${name}"]`;
+  for (const [name, modes] of Object.entries(source ?? {})) {
+    const base = `:root${palette}${extra}[data-accent="${name}"]`;
     const rules = (mode) => declarations("color", modes[mode]).join("\n");
     blocks.push(`${base} {\n${rules("light")}\n}`);
     blocks.push(
@@ -152,6 +152,7 @@ function renderTokensCss() {
     blocks.push(themeBlock(`:root${palette}[data-theme="dark"]`, theme, "dark"));
     blocks.push(...accentBlocks(palette, theme));
     blocks.push(...highContrastBlocks(palette, theme));
+    blocks.push(...accentBlocks(palette, theme, theme.highContrastAccents, '[data-contrast="high"]'));
   }
   blocks.push(
     `@media (prefers-reduced-motion: reduce) {\n  :root,\n  :root[data-palette] {\n${reduced
