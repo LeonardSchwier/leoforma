@@ -84,3 +84,13 @@ describe("build output", () => {
     expect(index).toMatch(/from "\.\/tokens\/index\.js"/);
   });
 });
+
+describe("public API", () => {
+  it("keeps the tooltip registry internal", async () => {
+    const publicApi = await import("../src/index");
+    const registry = await import("../src/components/tooltipRegistry");
+    const internalNames = Object.keys(registry);
+    expect(internalNames.length).toBeGreaterThan(0);
+    expect(Object.keys(publicApi).filter((name) => internalNames.includes(name))).toEqual([]);
+  });
+});

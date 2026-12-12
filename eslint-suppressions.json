@@ -1,0 +1,28 @@
+{
+  "src/components/Dialog.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    }
+  },
+  "src/components/Menu.tsx": {
+    "no-restricted-imports": {
+      "count": 2
+    }
+  },
+  "src/components/Toast.tsx": {
+    "no-restricted-globals": {
+      "count": 1
+    },
+    "no-restricted-imports": {
+      "count": 1
+    }
+  },
+  "src/components/Tooltip.tsx": {
+    "no-restricted-globals": {
+      "count": 2
+    },
+    "no-restricted-imports": {
+      "count": 1
+    }
+  }
+}

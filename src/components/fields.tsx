@@ -1,4 +1,4 @@
-import type { ComponentChildren, JSX } from "preact";
+import type { ComponentChildren, InputHTMLAttributes, JSX, SelectHTMLAttributes, TextareaHTMLAttributes } from "preact";
 import { useRef } from "preact/hooks";
 import { cx } from "./cx";
 
@@ -14,10 +14,8 @@ function useFieldId(explicit: string | undefined): string {
 }
 
 interface FieldProps {
-  /** Visible label, associated with the control through `for`. */
   label: string;
   hint?: ComponentChildren;
-  /** Marks the control invalid and connects this text as its description. */
   error?: ComponentChildren;
 }
 
@@ -70,7 +68,7 @@ function Field({
   );
 }
 
-export type InputProps = FieldProps & JSX.InputHTMLAttributes<HTMLInputElement>;
+export type InputProps = FieldProps & InputHTMLAttributes<HTMLInputElement>;
 
 export function Input({
   label,
@@ -103,7 +101,7 @@ export function Input({
 }
 
 export type TextareaProps = FieldProps &
-  JSX.TextareaHTMLAttributes<HTMLTextAreaElement>;
+  TextareaHTMLAttributes<HTMLTextAreaElement>;
 
 export function Textarea({
   label,
@@ -142,12 +140,10 @@ export interface SelectOption {
 }
 
 export type SelectProps = FieldProps &
-  Omit<JSX.SelectHTMLAttributes<HTMLSelectElement>, "children"> & {
+  Omit<SelectHTMLAttributes<HTMLSelectElement>, "children" | "role"> & {
     options: readonly SelectOption[];
   };
 
-/** A native select: the platform's picker is the accessible one on every
- * target, including touch. */
 export function Select({
   label,
   hint,
@@ -190,8 +186,8 @@ export function Select({
 }
 
 export type CheckboxProps = Omit<
-  JSX.InputHTMLAttributes<HTMLInputElement>,
-  "type" | "label"
+  InputHTMLAttributes<HTMLInputElement>,
+  "type" | "label" | "role"
 > & { label: ComponentChildren };
 
 export function Checkbox({
@@ -216,8 +212,6 @@ export function Checkbox({
 
 export type SwitchProps = CheckboxProps;
 
-/** A checkbox input with `role="switch"`: keeps native Space handling, form
- * participation, and label association while announcing on and off. */
 export function Switch({
   label,
   className,

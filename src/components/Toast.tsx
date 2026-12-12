@@ -8,15 +8,12 @@ export interface ToastItem {
   id: string;
   message: ComponentChildren;
   tone?: ToastTone;
-  /** Auto dismiss delay in ms. Omit for a toast that stays until closed, which
-   * is the right choice for anything the user must not miss. */
   duration?: number;
 }
 
 export interface ToastRegionProps {
   toasts: readonly ToastItem[];
   onDismiss: (id: string) => void;
-  /** Accessible name of the landmark. */
   label?: string;
   dismissLabel?: string;
 }
@@ -33,10 +30,6 @@ function Toast({
   const tone = toast.tone ?? "neutral";
   const dismissRef = useRef(onDismiss);
   dismissRef.current = onDismiss;
-  // Hover and focus are separate reasons to hold the timer, so a slow reader or
-  // a keyboard user on the close button does not lose the message (WCAG 2.2.1).
-  // One shared flag let the pointer leaving resume the timer under a focused
-  // keyboard user, and the toast then vanished with focus still on it.
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
   const paused = hovered || focused;
@@ -50,13 +43,11 @@ function Toast({
   return (
     <div
       class={`ds-toast ds-toast-${tone}`}
-      // Errors interrupt; everything else waits for a pause in speech.
       role={tone === "danger" ? "alert" : "status"}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       onFocusIn={() => setFocused(true)}
       onFocusOut={(event) => {
-        // Focus moving to another control inside the toast is still focus inside.
         const next = event.relatedTarget as Node | null;
         if (!next || !event.currentTarget.contains(next)) setFocused(false);
       }}
@@ -69,8 +60,6 @@ function Toast({
   );
 }
 
-/** Controlled: the host owns the list. Keep this mounted while empty, because
- * a live region must exist before its content changes to be announced. */
 export function ToastRegion({
   toasts,
   onDismiss,

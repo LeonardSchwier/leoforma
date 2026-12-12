@@ -1,10 +1,8 @@
 import axe from "axe-core";
-import { expect } from "vitest";
+import { expect, vi } from "vitest";
 
-/** Fails with the rule ids and targets, which is what a reader needs to fix it.
- * Color contrast is off here because jsdom does no layout or style cascade; the
- * token contrast test covers it instead. */
 export async function expectNoAxeViolations(root: Element): Promise<void> {
+  vi.useRealTimers();
   const results = await axe.run(root, {
     rules: { "color-contrast": { enabled: false } },
   });

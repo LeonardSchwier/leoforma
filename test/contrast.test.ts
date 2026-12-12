@@ -8,8 +8,6 @@ type Role = keyof ColorRoles;
 const SURFACES: Role[] = ["canvas", "panel", "raised", "sunken", "hover", "selected"];
 const CONTROL_SURFACES: Role[] = ["canvas", "panel", "raised"];
 
-/** [foreground, background, minimum ratio]. WCAG 2.1 AA: 4.5 for text, 3 for
- * focus indicators and control boundaries (1.4.3 and 1.4.11). */
 const PAIRS: [Role, Role, number][] = [
   ...SURFACES.flatMap((s): [Role, Role, number][] => [
     ["text", s, 4.5],
@@ -56,7 +54,6 @@ describe("contrastRatio", () => {
   });
 });
 
-/** The color a foreground shows as when painted at `alpha` over `background`. */
 function blend(foreground: string, background: string, alpha: number): string {
   const channel = (hex: string, index: number) => parseInt(hex.slice(1 + index * 2, 3 + index * 2), 16);
   const mixed = [0, 1, 2].map((index) =>
@@ -66,9 +63,6 @@ function blend(foreground: string, background: string, alpha: number): string {
 }
 
 describe("busy button focus ring", () => {
-  // A loading Button or IconButton stays focusable and is dimmed with `opacity`,
-  // which dims its focus outline too. At the :disabled value of 0.5 the ring fell
-  // to about 2.3:1 on the light themes, below the 3:1 of WCAG 1.4.11.
   const css = readFileSync(join(__dirname, "../src/styles/components.css"), "utf8");
   const rule = /\.ds-btn\[aria-busy="true"\]:not\(:disabled\),\s*\.ds-icon-btn\[aria-busy="true"\]:not\(:disabled\)\s*\{([^}]*)\}/.exec(
     css,

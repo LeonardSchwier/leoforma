@@ -46,13 +46,11 @@ describe("findTypeaheadMatch", () => {
 
   it("ignores leading whitespace in a label and compares letters by Unicode, not bytes", () => {
     expect(findTypeaheadMatch(["  Öffnen", "Zurück"], "ö", 1)).toBe(0);
-    // Same letter, composed and decomposed.
     expect(findTypeaheadMatch(["étoile", "Other"], "é", 1)).toBe(0);
     expect(findTypeaheadMatch(["étoile", "Other"], "é", 1)).toBe(0);
   });
 
   it("folds a character that lower-cases to more than one without breaking the repeat rule", () => {
-    // "\u0130" lower-cases to "i" plus a combining dot: still one typed character.
     expect(findTypeaheadMatch(["\u0130zle", "\u0130nfo", "Zed"], "\u0130\u0130", 0)).toBe(1);
     expect(findTypeaheadMatch(["Info", "Install"], "i", -1)).toBe(0);
   });

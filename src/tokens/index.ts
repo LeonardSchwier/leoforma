@@ -1,27 +1,14 @@
-/**
- * The single source of truth for every design token. `scripts/build.mjs`
- * turns this module into `tokens.css` and `tokens.json`, so a value changed
- * here reaches all three formats and the contrast test in the same step.
- */
-
-/** Semantic color roles. Components read roles, never raw palette values. */
 export interface ColorRoles {
-  /** The page or application background. */
   canvas: string;
-  /** Docked panels that sit on the canvas. */
   panel: string;
-  /** Floating or lifted surfaces: menus, dialogs, cards. */
   raised: string;
-  /** Recessed wells and code backgrounds. */
   sunken: string;
   hover: string;
   selected: string;
   text: string;
   textSecondary: string;
   textMuted: string;
-  /** Decorative separators. Exempt from non-text contrast by WCAG 1.4.11. */
   border: string;
-  /** Boundaries of interactive controls. Must reach 3:1 on every surface. */
   borderStrong: string;
   accent: string;
   accentHover: string;
@@ -32,7 +19,6 @@ export interface ColorRoles {
   danger: string;
   onDanger: string;
   focus: string;
-  /** Marks and ornaments only, never text: gold or frost ribbon color. */
   ornament: string;
 }
 
@@ -45,7 +31,6 @@ export interface Elevation {
 }
 
 export interface Theme {
-  /** Display name. */
   label: string;
   description: string;
   color: Record<ColorMode, ColorRoles>;
@@ -169,7 +154,6 @@ export const themes: Record<ThemeName, Theme> = {
       },
     },
     elevation: {
-      // Reduced chrome: Nordic leans on surface steps, so shadows stay faint.
       light: {
         low: "0 1px 2px rgba(35, 43, 51, 0.05), 0 4px 12px rgba(35, 43, 51, 0.06)",
         high: "0 2px 4px rgba(35, 43, 51, 0.05), 0 12px 32px rgba(35, 43, 51, 0.1)",
@@ -208,11 +192,8 @@ export const radius = {
 } as const;
 
 export const font = {
-  /** Figtree, bundled. System faces follow for glyphs outside its subsets. */
   sans: '"Figtree", -apple-system, "Segoe UI", "Noto Sans", sans-serif',
-  /** Literata, bundled, drawn for long reading. */
   serif: '"Literata", ui-serif, Georgia, Cambria, "Times New Roman", serif',
-  /** Source Code Pro, bundled. */
   mono: '"Source Code Pro", ui-monospace, monospace',
 } as const;
 
@@ -249,7 +230,6 @@ export const easing = {
   standard: "cubic-bezier(0.2, 0, 0, 1)",
 } as const;
 
-/** Durations once `prefers-reduced-motion: reduce` applies. */
 export const REDUCED_MOTION_DURATION = "1ms";
 
 export const zIndex = {
@@ -258,13 +238,11 @@ export const zIndex = {
   toast: "1200",
 } as const;
 
-/** `canvasText` becomes `canvas-text`, matching the emitted CSS names. */
 export function cssVarName(group: string, key: string): string {
   const kebab = key.replace(/[A-Z]/g, (ch) => `-${ch.toLowerCase()}`);
   return `--ds-${group}-${kebab}`;
 }
 
-/** A role's custom property, for code that needs a reference, not a value. */
 export function colorVar(role: keyof ColorRoles): string {
   return `var(${cssVarName("color", role)})`;
 }

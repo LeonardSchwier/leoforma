@@ -22,3 +22,17 @@ jobs:
       - run: npm run build
       - name: Audit runtime dependencies
         run: npm audit --omit=dev
+  factory:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - uses: LeonardSchwier/agentic-pdlc@v1
+        with:
+          fix-proof-test-command: npx vitest run {files}
