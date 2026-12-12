@@ -1,6 +1,6 @@
 # Leoforma
 
-*forma*, Latin for shape or form. Leoforma is the shared design system and UI library of the Leo apps (Leotheca, Leoposta and others): design tokens as CSS custom properties and JSON, plus thin, accessible Preact components with two themes, Folio and Nordic. Fonts are bundled (each with its licence), so building and using it needs no network.
+*forma*, Latin for shape or form. Leoforma is the shared design system and UI library of the Leo apps (Leotheca, Leoposta and others): design tokens as CSS custom properties and JSON, plus thin, accessible Preact components with three themes: Folio, Nordic and Adwaita (a GNOME / libadwaita look). Fonts are bundled (each with its licence), so building and using it needs no network.
 
 ## Documentation
 
@@ -70,11 +70,11 @@ Screenshots are generated from the repository's own gallery page (`site/`) with 
 
 ## Accessibility
 
-Every component has a vitest test and an axe-core check (`test/axeCheck.ts`, used throughout `test/components.test.tsx`); per-component notes are in [docs/components](docs/components/README.md). axe cannot judge colour contrast in jsdom, so `test/contrast.test.ts` checks every text, accent and focus colour pair of both themes in light and dark against WCAG 2.1 AA (4.5 for text, 3 for focus rings and control borders). Overlays trap focus and respect Escape and stacking; motion collapses under `prefers-reduced-motion`. In forced-colors mode (Windows High Contrast) the Switch, a pressed toggle IconButton, the selected Tab and the selected SegmentedControl option stay distinguishable through system colors; `test/forcedColors.test.ts` requires a rule for every state selector. That rendering was checked in Chromium with `forcedColors: "active"`, not on Windows with assistive technology.
+Every component has a vitest test and an axe-core check (`test/axeCheck.ts`, used throughout `test/components.test.tsx`); per-component notes are in [docs/components](docs/components/README.md). axe cannot judge colour contrast in jsdom, so `test/contrast.test.ts` checks every text, accent and focus colour pair of every theme in light and dark against WCAG 2.1 AA (4.5 for text, 3 for focus rings and control borders). Overlays trap focus and respect Escape and stacking; motion collapses under `prefers-reduced-motion`. In forced-colors mode (Windows High Contrast) the Switch, a pressed toggle IconButton, the selected Tab and the selected SegmentedControl option stay distinguishable through system colors; `test/forcedColors.test.ts` requires a rule for every state selector. That rendering was checked in Chromium with `forcedColors: "active"`, not on Windows with assistive technology.
 
 ## Design tokens
 
-Tokens live in `src/tokens/index.ts` and are the single source for `tokens.css` (CSS custom properties, prefixed `--ds-`) and `tokens.json`. Select the mode with `data-theme="light|dark"` (absent follows the OS) and the theme with `data-palette="nordic"` (absent is Folio). `test/build.test.ts` checks that both formats come from the same source.
+Tokens live in `src/tokens/index.ts` and are the single source for `tokens.css` (CSS custom properties, prefixed `--ds-`) and `tokens.json`. Select the mode with `data-theme="light|dark"` (absent follows the OS) and the theme with `data-palette="nordic"` or `data-palette="adwaita"` (absent is Folio). Adwaita uses the system font (Adwaita Sans, then Cantarell and the platform UI font), so it bundles none. `test/build.test.ts` checks that both formats come from the same source.
 
 ## Versioning and releases
 

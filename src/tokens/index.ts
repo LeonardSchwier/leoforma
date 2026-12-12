@@ -22,7 +22,7 @@ export interface ColorRoles {
   ornament: string;
 }
 
-export type ThemeName = "folio" | "nordic";
+export type ThemeName = "folio" | "nordic" | "adwaita";
 export type ColorMode = "light" | "dark";
 
 export interface Elevation {
@@ -30,9 +30,24 @@ export interface Elevation {
   high: string;
 }
 
+/**
+ * Theme-wide (mode independent) replacements for the shared scales below.
+ * A theme that sets none inherits the Folio defaults, so Folio and Nordic
+ * are unaffected by themes that do.
+ */
+export interface ThemeScale {
+  radius?: Partial<Record<keyof typeof radius, string>>;
+  font?: Partial<Record<keyof typeof font, string>>;
+  fontSize?: Partial<Record<keyof typeof fontSize, string>>;
+  fontWeight?: Partial<Record<keyof typeof fontWeight, string>>;
+  motion?: Partial<Record<keyof typeof motion, string>>;
+  easing?: Partial<Record<keyof typeof easing, string>>;
+}
+
 export interface Theme {
   label: string;
   description: string;
+  scale?: ThemeScale;
   color: Record<ColorMode, ColorRoles>;
   elevation: Record<ColorMode, Elevation>;
 }
@@ -161,6 +176,80 @@ export const themes: Record<ThemeName, Theme> = {
       dark: {
         low: "0 1px 2px rgba(0, 0, 0, 0.2), 0 4px 14px rgba(0, 0, 0, 0.22)",
         high: "0 2px 4px rgba(0, 0, 0, 0.22), 0 14px 36px rgba(0, 0, 0, 0.32)",
+      },
+    },
+  },
+  adwaita: {
+    label: "Adwaita",
+    description:
+      "A GNOME and libadwaita look: grey sidebar surfaces, flat light panes, compact bordered buttons, a blue accent and an Adwaita-like dark mode. Uses the system font.",
+    scale: {
+      radius: { sm: "9px", md: "9px", lg: "12px", xl: "15px" },
+      font: {
+        sans: '"Adwaita Sans", Cantarell, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif',
+        mono: '"Adwaita Mono", "Source Code Pro", ui-monospace, monospace',
+      },
+      fontSize: { sm: "0.8333rem", md: "0.9167rem", lg: "1rem", xl: "1.3636rem" },
+      fontWeight: { medium: "700", semibold: "700" },
+      motion: { fast: "200ms", popover: "200ms", sheet: "200ms" },
+      easing: { standard: "cubic-bezier(0.25, 0.46, 0.45, 0.94)" },
+    },
+    color: {
+      light: {
+        canvas: "#fafafb",
+        panel: "#ebebed",
+        raised: "#ffffff",
+        sunken: "#e6e6e8",
+        hover: "#ececed",
+        selected: "#e2e2e3",
+        text: "#323237",
+        textSecondary: "#5a5a5e",
+        textMuted: "#626266",
+        border: "#dcdcde",
+        borderStrong: "#858589",
+        accent: "#1a67c8",
+        accentHover: "#1a5fb4",
+        accentSoft: "#e0ecfb",
+        onAccent: "#ffffff",
+        success: "#007538",
+        warning: "#905400",
+        danger: "#c30000",
+        onDanger: "#ffffff",
+        focus: "#0461be",
+        ornament: "#99c1f1",
+      },
+      dark: {
+        canvas: "#222226",
+        panel: "#2e2e32",
+        raised: "#36363a",
+        sunken: "#1d1d20",
+        hover: "#313135",
+        selected: "#3d3d40",
+        text: "#ffffff",
+        textSecondary: "#c8c8c9",
+        textMuted: "#b2b2b3",
+        border: "#434347",
+        borderStrong: "#8a8a8e",
+        accent: "#78aeed",
+        accentHover: "#99c1f1",
+        accentSoft: "#2b3b52",
+        onAccent: "#1d1d20",
+        success: "#78e9ab",
+        warning: "#ffc252",
+        danger: "#ff938c",
+        onDanger: "#1d1d20",
+        focus: "#81d0ff",
+        ornament: "#62a0ea",
+      },
+    },
+    elevation: {
+      light: {
+        low: "0 0 0 1px rgb(0 0 6 / 0.03), 0 1px 3px 1px rgb(0 0 6 / 0.07), 0 2px 6px 2px rgb(0 0 6 / 0.03)",
+        high: "0 0 14px 2px rgb(0 0 6 / 0.03), 0 0 5px 2px rgb(0 0 6 / 0.1), 0 0 0 1px rgb(0 0 0 / 0.05)",
+      },
+      dark: {
+        low: "0 0 0 1px rgb(0 0 6 / 0.2), 0 1px 3px 1px rgb(0 0 6 / 0.36), 0 2px 6px 2px rgb(0 0 6 / 0.2)",
+        high: "0 0 14px 2px rgb(0 0 6 / 0.2), 0 0 5px 2px rgb(0 0 6 / 0.36), 0 0 0 1px rgb(0 0 0 / 0.3)",
       },
     },
   },

@@ -712,3 +712,367 @@
     outline-color: HighlightText;
   }
 }
+
+/*
+ * Adwaita theme (data-palette="adwaita"). Shape, weight and surface treatment
+ * for a GNOME / libadwaita look. Colours, radii, font and motion come from the
+ * tokens; nothing here applies to Folio or Nordic. Every rule keeps the
+ * specificity of one class plus the root attribute so a consumer can override.
+ */
+:root[data-palette="adwaita"] {
+  --adw-fill: color-mix(in srgb, var(--ds-color-text) 8%, var(--ds-color-raised));
+  --adw-fill-hover: color-mix(in srgb, var(--ds-color-text) 13%, var(--ds-color-raised));
+  --adw-line: color-mix(in srgb, var(--ds-color-text) 15%, transparent);
+  --adw-flat-hover: color-mix(in srgb, var(--ds-color-text) 8%, transparent);
+  --adw-flat-active: color-mix(in srgb, var(--ds-color-text) 16%, transparent);
+  --adw-entry: color-mix(in srgb, var(--ds-color-text) 8%, transparent);
+  --adw-trough: color-mix(in srgb, var(--ds-color-text) 18%, transparent);
+  /* The few fixed colours of the theme, named once. */
+  --adw-osd-bg: #505053;
+  --adw-osd-fg: #ffffff;
+  --adw-osd-neutral: #b2b2b3;
+  --adw-osd-success: #78e9ab;
+  --adw-osd-warning: #ffc252;
+  --adw-osd-danger: #ff938c;
+  --adw-tooltip-bg: rgb(0 0 6 / 0.8);
+  --adw-tooltip-line: rgb(255 255 255 / 0.1);
+  --adw-scrim: rgb(0 0 6 / 0.14);
+  --adw-inner-line: rgb(255 255 255 / 0.07);
+  --adw-knob-shadow: 0 2px 4px rgb(0 0 6 / 0.2);
+  --adw-popover-shadow: 0 0 0 1px rgb(0 0 0 / 0.05), 0 1px 5px 1px rgb(0 0 0 / 0.09), 0 2px 14px 3px rgb(0 0 0 / 0.05);
+  font-size: 0.9167rem;
+}
+:root[data-palette="adwaita"] body {
+  line-height: normal;
+}
+
+:root[data-palette="adwaita"][data-theme="dark"] {
+  --adw-scrim: rgb(0 0 6 / 0.5);
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-palette="adwaita"]:not([data-theme="light"]) {
+    --adw-scrim: rgb(0 0 6 / 0.5);
+  }
+}
+
+/* Buttons: compact, bordered, bold. */
+:root[data-palette="adwaita"] .ds-btn {
+  letter-spacing: normal;
+}
+:root[data-palette="adwaita"] .ds-btn-sm {
+  height: 28px;
+  padding: 0 var(--ds-space-3);
+}
+:root[data-palette="adwaita"] .ds-btn-md {
+  padding: 0 var(--ds-space-4);
+}
+:root[data-palette="adwaita"] .ds-btn-secondary {
+  background: var(--adw-fill);
+  border-color: var(--adw-line);
+  color: var(--ds-color-text);
+}
+:root[data-palette="adwaita"] .ds-btn-secondary:not(:disabled):where(:not([aria-busy="true"])):hover {
+  background: var(--adw-fill-hover);
+}
+:root[data-palette="adwaita"] .ds-btn-secondary:not(:disabled):active {
+  background: color-mix(in srgb, var(--ds-color-text) 20%, var(--ds-color-raised));
+}
+:root[data-palette="adwaita"] .ds-btn-ghost:not(:disabled):where(:not([aria-busy="true"])):hover {
+  background: var(--adw-flat-hover);
+}
+:root[data-palette="adwaita"] .ds-btn-ghost:not(:disabled):active {
+  background: var(--adw-flat-active);
+}
+:root[data-palette="adwaita"] .ds-btn-primary {
+  border-color: transparent;
+}
+:root[data-palette="adwaita"] .ds-btn-primary:not(:disabled):where(:not([aria-busy="true"])):hover {
+  border-color: transparent;
+}
+/* Destructive actions are tinted, not filled. */
+:root[data-palette="adwaita"] .ds-btn-danger {
+  background: color-mix(in srgb, var(--ds-color-danger) 14%, var(--ds-color-raised));
+  border-color: transparent;
+  color: var(--ds-color-danger);
+}
+:root[data-palette="adwaita"] .ds-btn-danger:not(:disabled):where(:not([aria-busy="true"])):hover {
+  background: color-mix(in srgb, var(--ds-color-danger) 22%, var(--ds-color-raised));
+  filter: none;
+}
+
+:root[data-palette="adwaita"] .ds-icon-btn:not(:disabled):where(:not([aria-busy="true"])):hover {
+  background: var(--adw-flat-hover);
+}
+:root[data-palette="adwaita"] .ds-icon-btn:not(:disabled):active {
+  background: var(--adw-flat-active);
+}
+:root[data-palette="adwaita"] .ds-icon-btn-active {
+  background: color-mix(in srgb, var(--ds-color-text) 12%, transparent);
+}
+:root[data-palette="adwaita"] .ds-icon-btn-md {
+  width: 34px;
+  height: 34px;
+}
+
+/* Fields: filled, borderless entries like GtkEntry. */
+:root[data-palette="adwaita"] .ds-field-label {
+  font-weight: var(--ds-font-weight-semibold);
+}
+:root[data-palette="adwaita"] .ds-input,
+:root[data-palette="adwaita"] .ds-select,
+:root[data-palette="adwaita"] .ds-textarea {
+  box-sizing: border-box;
+  background: var(--adw-entry);
+  border-color: transparent;
+}
+:root[data-palette="adwaita"] .ds-input:hover:not(:disabled),
+:root[data-palette="adwaita"] .ds-select:hover:not(:disabled),
+:root[data-palette="adwaita"] .ds-textarea:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--ds-color-text) 11%, transparent);
+}
+:root[data-palette="adwaita"] .ds-input[aria-invalid="true"],
+:root[data-palette="adwaita"] .ds-select[aria-invalid="true"],
+:root[data-palette="adwaita"] .ds-textarea[aria-invalid="true"] {
+  border-color: var(--ds-color-danger);
+}
+:root[data-palette="adwaita"] .ds-checkbox-input {
+  width: 18px;
+  height: 18px;
+}
+:root[data-palette="adwaita"] .ds-switch-input {
+  width: 46px;
+  height: 26px;
+  border-color: transparent;
+  background: var(--adw-trough);
+}
+:root[data-palette="adwaita"] .ds-switch-input::before {
+  top: 3px;
+  left: 3px;
+  width: 20px;
+  height: 20px;
+  background: var(--ds-color-raised);
+  box-shadow: var(--adw-knob-shadow);
+}
+:root[data-palette="adwaita"] .ds-switch-input:checked {
+  border-color: transparent;
+}
+:root[data-palette="adwaita"] .ds-switch-input:checked::before {
+  background: var(--ds-color-on-accent);
+  transform: translateX(20px);
+}
+
+/* Tabs: flat rounded buttons. */
+:root[data-palette="adwaita"] .ds-tablist {
+  border-bottom-color: var(--adw-line);
+}
+:root[data-palette="adwaita"] .ds-tab {
+  border-radius: var(--ds-radius-md) var(--ds-radius-md) 0 0;
+}
+:root[data-palette="adwaita"] .ds-tab:not(:disabled):hover {
+  background: var(--adw-flat-hover);
+}
+
+/* Segmented control: a linked button group. */
+:root[data-palette="adwaita"] .ds-segmented {
+  border-color: var(--adw-line);
+}
+:root[data-palette="adwaita"] .ds-segmented-option {
+  height: 32px;
+  border-right-color: var(--adw-line);
+  background: var(--adw-fill);
+  font-weight: var(--ds-font-weight-medium);
+}
+:root[data-palette="adwaita"] .ds-segmented-option:not(:disabled):hover {
+  background: var(--adw-fill-hover);
+}
+:root[data-palette="adwaita"] .ds-segmented-option[aria-checked="true"] {
+  background: color-mix(in srgb, var(--ds-color-text) 22%, var(--ds-color-raised));
+}
+
+/* Tooltip: dark OSD bubble. */
+:root[data-palette="adwaita"] .ds-tooltip {
+  padding: 6px 10px;
+  border-color: var(--adw-tooltip-line);
+  background: var(--adw-tooltip-bg);
+  color: var(--adw-osd-fg);
+  box-shadow: none;
+}
+
+/* Menu: popover with rounded items. */
+:root[data-palette="adwaita"] .ds-menu {
+  padding: 6px;
+  border-color: transparent;
+  border-radius: var(--ds-radius-xl);
+  background: var(--ds-color-raised);
+  box-shadow: var(--adw-popover-shadow);
+}
+:root[data-palette="adwaita"] .ds-menu-item {
+  min-height: 32px;
+  padding: 0 12px;
+  font-weight: 400;
+}
+:root[data-palette="adwaita"] .ds-menu-item:hover,
+:root[data-palette="adwaita"] .ds-menu-item:focus-visible {
+  background: color-mix(in srgb, var(--ds-color-text) 10%, transparent);
+}
+
+/* Dialog and sheet: floating, borderless, centred alert layout when small. */
+:root[data-palette="adwaita"] .ds-dialog-backdrop {
+  background: var(--adw-scrim);
+}
+:root[data-palette="adwaita"] .ds-dialog {
+  border-color: transparent;
+  outline: 1px solid var(--adw-inner-line);
+  outline-offset: -1px;
+}
+:root[data-palette="adwaita"] .ds-dialog-header h2 {
+  font-weight: 800;
+}
+:root[data-palette="adwaita"] .ds-dialog-sm .ds-dialog-header,
+:root[data-palette="adwaita"] .ds-dialog-sm .ds-dialog-content {
+  text-align: center;
+}
+:root[data-palette="adwaita"] .ds-dialog-sm .ds-dialog-header {
+  padding-top: var(--ds-space-8);
+}
+:root[data-palette="adwaita"] .ds-dialog-sm .ds-dialog-actions {
+  flex-wrap: nowrap;
+  gap: var(--ds-space-3);
+  padding: var(--ds-space-3) var(--ds-space-6) var(--ds-space-6);
+}
+:root[data-palette="adwaita"] .ds-dialog-sm .ds-dialog-actions > * {
+  flex: 1 1 0;
+  height: 40px;
+  border-radius: var(--ds-radius-lg);
+}
+:root[data-palette="adwaita"] .ds-dialog-sm .ds-dialog-actions > .ds-btn-ghost {
+  background: var(--adw-fill);
+  border-color: var(--adw-line);
+}
+:root[data-palette="adwaita"] .ds-sheet {
+  border-radius: var(--ds-radius-xl) var(--ds-radius-xl) 0 0;
+}
+
+/* Toast: dark pill at the bottom centre, tone shown as a dot. */
+:root[data-palette="adwaita"] .ds-toast-region {
+  right: auto;
+  left: 50%;
+  bottom: var(--ds-space-6);
+  transform: translateX(-50%);
+  align-items: center;
+}
+:root[data-palette="adwaita"] .ds-toast {
+  align-items: center;
+  gap: var(--ds-space-2);
+  padding: var(--ds-space-2) var(--ds-space-4);
+  border: 0;
+  border-radius: var(--ds-radius-full);
+  background: var(--adw-osd-bg);
+  color: var(--adw-osd-fg);
+  box-shadow: var(--ds-shadow-low);
+}
+:root[data-palette="adwaita"] .ds-toast::before {
+  content: "";
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: var(--ds-radius-full);
+  background: var(--adw-osd-neutral);
+}
+:root[data-palette="adwaita"] .ds-toast-success::before {
+  background: var(--adw-osd-success);
+}
+:root[data-palette="adwaita"] .ds-toast-warning::before {
+  background: var(--adw-osd-warning);
+}
+:root[data-palette="adwaita"] .ds-toast-danger::before {
+  background: var(--adw-osd-danger);
+}
+
+:root[data-palette="adwaita"] .ds-toast .ds-btn-ghost,
+:root[data-palette="adwaita"] .ds-toast .ds-icon-btn {
+  color: var(--adw-osd-fg);
+}
+:root[data-palette="adwaita"] .ds-toast .ds-btn-ghost:not(:disabled):hover,
+:root[data-palette="adwaita"] .ds-toast .ds-icon-btn:not(:disabled):hover {
+  background: color-mix(in srgb, var(--adw-osd-fg) 15%, transparent);
+}
+
+/* Badge: tinted pill, no outline. */
+:root[data-palette="adwaita"] .ds-badge {
+  border-color: transparent;
+  background: color-mix(in srgb, var(--ds-color-text) 10%, transparent);
+  color: var(--ds-color-text-secondary);
+  font-weight: var(--ds-font-weight-medium);
+}
+:root[data-palette="adwaita"] .ds-badge-accent {
+  background: color-mix(in srgb, var(--ds-color-accent) 15%, transparent);
+  color: var(--ds-color-accent);
+}
+:root[data-palette="adwaita"] .ds-badge-success {
+  background: color-mix(in srgb, var(--ds-color-success) 15%, transparent);
+  color: var(--ds-color-success);
+}
+:root[data-palette="adwaita"] .ds-badge-warning {
+  background: color-mix(in srgb, var(--ds-color-warning) 15%, transparent);
+  color: var(--ds-color-warning);
+}
+:root[data-palette="adwaita"] .ds-badge-danger {
+  background: color-mix(in srgb, var(--ds-color-danger) 15%, transparent);
+  color: var(--ds-color-danger);
+}
+
+/* Card: shadow instead of an outline. */
+:root[data-palette="adwaita"] .ds-card {
+  border-color: transparent;
+  box-shadow: var(--ds-shadow-low);
+}
+
+:root[data-palette="adwaita"] .ds-empty-title {
+  font-size: 1.3636rem;
+  font-weight: 800;
+}
+
+@media (forced-colors: active) {
+  :root[data-palette="adwaita"] .ds-btn-secondary,
+  :root[data-palette="adwaita"] .ds-segmented,
+  :root[data-palette="adwaita"] .ds-segmented-option,
+  :root[data-palette="adwaita"] .ds-input,
+  :root[data-palette="adwaita"] .ds-select,
+  :root[data-palette="adwaita"] .ds-textarea,
+  :root[data-palette="adwaita"] .ds-card,
+  :root[data-palette="adwaita"] .ds-badge,
+  :root[data-palette="adwaita"] .ds-toast,
+  :root[data-palette="adwaita"] .ds-menu {
+    border-color: CanvasText;
+  }
+  :root[data-palette="adwaita"] .ds-switch-input {
+    border-color: CanvasText;
+  }
+  :root[data-palette="adwaita"] .ds-switch-input:checked {
+    background: Highlight;
+    border-color: Highlight;
+  }
+  :root[data-palette="adwaita"] .ds-switch-input:checked::before {
+    background: HighlightText;
+  }
+  :root[data-palette="adwaita"] .ds-icon-btn-active,
+  :root[data-palette="adwaita"] .ds-icon-btn-active:not(:disabled):hover {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+  }
+  :root[data-palette="adwaita"] .ds-segmented-option[aria-checked="true"],
+  :root[data-palette="adwaita"] .ds-segmented-option[aria-checked="true"]:not(:disabled):hover {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+    border-right-color: CanvasText;
+  }
+  :root[data-palette="adwaita"] .ds-toast {
+    border: 1px solid CanvasText;
+  }
+  :root[data-palette="adwaita"] .ds-toast::before {
+    background: CanvasText;
+  }
+}

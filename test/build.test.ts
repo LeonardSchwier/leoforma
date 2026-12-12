@@ -18,6 +18,7 @@ describe("build output", () => {
     const css = read("tokens.css");
     expect(css).toContain(`--ds-color-canvas: ${themes.folio.color.light.canvas};`);
     expect(css).toContain(`--ds-color-canvas: ${themes.nordic.color.dark.canvas};`);
+    expect(css).toContain(`--ds-color-canvas: ${themes.adwaita.color.light.canvas};`);
     expect(css).toContain(`--ds-space-4: ${tokens.space["4"]};`);
   });
 
@@ -28,6 +29,8 @@ describe("build output", () => {
     expect(css).toContain(':root[data-theme="dark"]');
     expect(css).toContain(':root[data-palette="nordic"]:not([data-theme="light"])');
     expect(css).toContain(':root[data-palette="nordic"][data-theme="dark"]');
+    expect(css).toContain(':root[data-palette="adwaita"]:not([data-theme="light"])');
+    expect(css).toContain(':root[data-palette="adwaita"][data-theme="dark"]');
   });
 
   it("collapses motion under prefers-reduced-motion", () => {

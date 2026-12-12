@@ -5,7 +5,7 @@ Leoforma has three layers. Tokens are the single source of design decisions, a s
 ```mermaid
 flowchart LR
   subgraph source["Source (src/)"]
-    T["tokens/index.ts<br/>scales, themes Folio and Nordic"]
+    T["tokens/index.ts<br/>scales, themes Folio, Nordic and Adwaita"]
     C["tokens/contrast.ts<br/>WCAG contrast maths"]
     CSS["styles/components.css<br/>reads var(--ds-*) only"]
     F["styles/fonts.css + fonts/<br/>bundled, licensed"]
