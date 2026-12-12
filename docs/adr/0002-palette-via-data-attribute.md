@@ -4,7 +4,7 @@ Status: Accepted
 
 ## Context
 
-The library ships two themes, Folio (default) and Nordic, each in light and dark. Apps must follow the operating system by default, let the user override it, and switch themes without re-rendering or loading extra CSS.
+The library ships three themes, Folio (default), Nordic and Adwaita (added later, see the changelog), each in light and dark. Apps must follow the operating system by default, let the user override it, and switch themes without re-rendering or loading extra CSS.
 
 ## Decision
 

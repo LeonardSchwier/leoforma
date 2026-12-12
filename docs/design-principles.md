@@ -9,7 +9,7 @@ Every visual decision (colour, space, radius, type, motion, stacking) is a token
 ## Accessibility by default
 
 - Every component is covered by an axe-core test ([`test/axeCheck.ts`](../test/axeCheck.ts), used in [`test/components.test.tsx`](../test/components.test.tsx)). See [ADR 0004](adr/0004-axe-check-per-component.md).
-- axe cannot compute colour contrast in jsdom, so [`test/contrast.test.ts`](../test/contrast.test.ts) checks every text, accent and focus pair of both themes in light and dark against WCAG 2.1 AA.
+- axe cannot compute colour contrast in jsdom, so [`test/contrast.test.ts`](../test/contrast.test.ts) checks every text, accent and focus pair of every theme in light and dark against WCAG 2.1 AA.
 - Names are required in the type where a control would otherwise have none: `IconButton.label`, `Tabs.label`, `Menu.label`, `SegmentedControl.label`, `Dialog.title`, `Input.label`.
 - Keyboard behaviour follows the WAI-ARIA patterns (roving focus in tabs and segmented controls, arrow keys in menus, focus trap and Escape in dialogs).
 - Status is never colour alone: `StatusIndicator` always shows text.

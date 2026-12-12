@@ -25,7 +25,7 @@ Editor settings are in `.editorconfig`.
 
 ## Add a component
 
-1. Tokens: use existing roles and scales (`var(--ds-*)`). A new colour role goes in `ColorRoles` and both themes in `src/tokens/index.ts`, plus its pairs in `test/contrast.test.ts`. No literal colours in CSS.
+1. Tokens: use existing roles and scales (`var(--ds-*)`). A new colour role goes in `ColorRoles` and every theme in `src/tokens/index.ts`, plus its pairs in `test/contrast.test.ts`. No literal colours in CSS.
 2. Implement in `src/components/<Name>.tsx` with a typed `<Name>Props` interface. Make accessible names required in the type where a control would have none. Add styles to `src/styles/components.css` using `ds-` classes.
 3. Export it from `src/index.ts`. Do not rename or remove existing exports.
 4. Test: a `describe` block in `test/components.test.tsx` for behaviour and keyboard handling.
