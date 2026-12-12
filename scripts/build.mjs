@@ -124,6 +124,9 @@ function renderTokensCss() {
       .map((line) => `  ${line}`)
       .join("\n")}\n  }\n}`,
   );
+  blocks.push(
+    `:root[data-reduced-motion],\n:root[data-palette][data-reduced-motion] {\n${reduced.join("\n")}\n}`,
+  );
   return `${blocks.join("\n\n")}\n`;
 }
 
