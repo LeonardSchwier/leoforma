@@ -54,6 +54,10 @@ const stop = watchShellAppearance(window, { onChange: (a) => console.debug(a.col
 
 `watchShellAppearance` applies `window.__LEOFORMA_SHELL__` if the host set it before the page scripts ran, and installs `window.__leoformaShellUpdate(payload)`. The host calls that function (for example through `webview.eval`) whenever a setting changes; invalid payloads are ignored. `initialKey` and `hookKey` rename the two globals. The returned function removes the hook, and only if it is still the one this call installed.
 
+## Accent colours
+
+With `data-palette="adwaita"`, `data-accent` recolours the accent roles (`--ds-color-accent`, `-accent-hover`, `-accent-soft`, `-on-accent` and `-focus`) for the nine GNOME accents, in light and dark. `blue` is the theme's own accent, so it needs no override. The colours start from the GNOME values and are darkened (light) or kept light with dark text (dark) until filled buttons, accent text and focus rings reach WCAG AA; `test/contrast.test.ts` checks every accent in both modes. They follow `data-theme`, or the operating system when it is absent. Folio and Nordic ignore `data-accent`.
+
 ## Not covered
 
-The attributes `data-accent` and `data-contrast` are set for every theme, but only reduced motion, the font and the text scale change the look today. The accent colours and the high-contrast palette are part of the Adwaita plan in issue 15 and land separately.
+`data-contrast` is set for every theme, but only reduced motion, the font, the text scale and the accent colour (Adwaita) change the look today. The high-contrast palette is part of the Adwaita plan in issue 15 and lands separately.
