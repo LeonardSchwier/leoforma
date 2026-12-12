@@ -22,6 +22,18 @@ describe("build output", () => {
     expect(css).toContain(`--ds-space-4: ${tokens.space["4"]};`);
   });
 
+  it("emits the Adwaita high-contrast palette for light and dark, after the dark mode blocks", () => {
+    const css = read("tokens.css");
+    const high = themes.adwaita.highContrast!;
+    const base = ':root[data-palette="adwaita"][data-contrast="high"]';
+    expect(css).toContain(`${base} {\n  color-scheme: light;\n  --ds-color-canvas: ${high.light.canvas};`);
+    expect(css).toContain(`${base}[data-theme="dark"] {\n  color-scheme: dark;\n  --ds-color-canvas: ${high.dark.canvas};`);
+    expect(css).toContain(`${base}:not([data-theme="light"]) {\n    color-scheme: dark;\n    --ds-color-canvas: ${high.dark.canvas};`);
+    expect(css.indexOf(base)).toBeGreaterThan(css.indexOf(':root[data-palette="adwaita"][data-theme="dark"] {'));
+    expect(css).not.toContain(':root[data-contrast=');
+    expect(css).not.toContain('[data-palette="nordic"][data-contrast=');
+  });
+
   it("selects themes through OS preference, data-theme, and data-palette", () => {
     const css = read("tokens.css");
     expect(css).toContain("@media (prefers-color-scheme: dark)");

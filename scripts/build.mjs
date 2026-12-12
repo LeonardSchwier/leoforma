@@ -65,6 +65,21 @@ function themeBlock(selector, theme, mode) {
   return `${selector} {\n${lines.join("\n")}\n}`;
 }
 
+function highContrastBlocks(palette, theme) {
+  if (!theme.highContrast) return [];
+  const base = `:root${palette}[data-contrast="high"]`;
+  const rules = (mode) =>
+    [`  color-scheme: ${mode};`, ...declarations("color", theme.highContrast[mode])].join("\n");
+  return [
+    `${base} {\n${rules("light")}\n}`,
+    `@media (prefers-color-scheme: dark) {\n  ${base}:not([data-theme="light"]) {\n${rules("dark")
+      .split("\n")
+      .map((line) => `  ${line}`)
+      .join("\n")}\n  }\n}`,
+    `${base}[data-theme="dark"] {\n${rules("dark")}\n}`,
+  ];
+}
+
 function scaleBlock(selector, scale) {
   const lines = Object.entries(scale ?? {}).flatMap(([group, values]) =>
     declarations(
@@ -118,6 +133,7 @@ function renderTokensCss() {
         .join("\n")}\n}`,
     );
     blocks.push(themeBlock(`:root${palette}[data-theme="dark"]`, theme, "dark"));
+    blocks.push(...highContrastBlocks(palette, theme));
   }
   blocks.push(
     `@media (prefers-reduced-motion: reduce) {\n  :root,\n  :root[data-palette] {\n${reduced

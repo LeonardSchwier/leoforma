@@ -44,6 +44,7 @@ export interface Theme {
   description: string;
   scale?: ThemeScale;
   color: Record<ColorMode, ColorRoles>;
+  highContrast?: Record<ColorMode, ColorRoles>;
   elevation: Record<ColorMode, Elevation>;
 }
 
@@ -236,6 +237,54 @@ export const themes: Record<ThemeName, Theme> = {
         focus: "#81d0ff",
         ornament: "#62a0ea",
       },
+    },
+    highContrast: {
+    light: {
+      canvas: "#ffffff",
+      panel: "#f0f0f0",
+      raised: "#ffffff",
+      sunken: "#e6e6e6",
+      hover: "#e0e0e0",
+      selected: "#d0d0d0",
+      text: "#000000",
+      textSecondary: "#1a1a1a",
+      textMuted: "#333333",
+      border: "#595959",
+      borderStrong: "#1a1a1a",
+      accent: "#003f8f",
+      accentHover: "#002f6b",
+      accentSoft: "#e3edfb",
+      onAccent: "#ffffff",
+      success: "#005a26",
+      warning: "#6e3e00",
+      danger: "#8a0000",
+      onDanger: "#ffffff",
+      focus: "#003f8f",
+      ornament: "#003f8f",
+    },
+    dark: {
+      canvas: "#000000",
+      panel: "#1a1a1a",
+      raised: "#121212",
+      sunken: "#000000",
+      hover: "#2a2a2a",
+      selected: "#3a3a3a",
+      text: "#ffffff",
+      textSecondary: "#f0f0f0",
+      textMuted: "#d6d6d6",
+      border: "#a0a0a0",
+      borderStrong: "#ffffff",
+      accent: "#8cc4ff",
+      accentHover: "#b3d7ff",
+      accentSoft: "#0f2a4a",
+      onAccent: "#000000",
+      success: "#8cf2b4",
+      warning: "#ffd36e",
+      danger: "#ffa8a2",
+      onDanger: "#000000",
+      focus: "#b3d7ff",
+      ornament: "#8cc4ff",
+    },
     },
     elevation: {
       light: {

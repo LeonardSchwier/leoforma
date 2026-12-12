@@ -54,6 +54,10 @@ const stop = watchShellAppearance(window, { onChange: (a) => console.debug(a.col
 
 `watchShellAppearance` applies `window.__LEOFORMA_SHELL__` if the host set it before the page scripts ran, and installs `window.__leoformaShellUpdate(payload)`. The host calls that function (for example through `webview.eval`) whenever a setting changes; invalid payloads are ignored. `initialKey` and `hookKey` rename the two globals. The returned function removes the hook, and only if it is still the one this call installed.
 
+## High contrast
+
+With `data-palette="adwaita"`, `data-contrast="high"` swaps the colour roles for a high-contrast palette in light and dark (white on black text and borders, dark blue or light blue accents), whatever `data-accent` says; it follows `data-theme` or the operating system like the normal palette. Text and accent colours reach 7:1 on every surface (WCAG AAA), focus rings and borders 4.5:1, and `test/contrast.test.ts` checks that. High contrast also draws borders on fields and linked buttons at 60% of the text colour and widens focus rings from 2 px to 3 px. The wider ring is applied under `@media (forced-colors: active)` too, so Windows High Contrast and the GNOME high-contrast setting give the same ring; every other forced-colors rule is unchanged. Folio and Nordic ignore `data-contrast`.
+
 ## Not covered
 
-The attributes `data-accent` and `data-contrast` are set for every theme, but only reduced motion, the font and the text scale change the look today. The accent colours and the high-contrast palette are part of the Adwaita plan in issue 15 and land separately.
+`data-accent` and `data-contrast` are set for every theme, but only the Adwaita theme reads them, together with reduced motion, the font and the text scale.
