@@ -1,5 +1,3 @@
-/** WCAG 2.1 relative luminance and contrast ratio for #rrggbb colors. */
-
 function channels(hex: string): [number, number, number] {
   const match = /^#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(hex);
   if (!match) throw new Error(`Expected a six digit hex color, got "${hex}"`);

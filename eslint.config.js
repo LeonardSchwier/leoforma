@@ -1,5 +1,6 @@
 import js from "@eslint/js";
 import tseslint from "typescript-eslint";
+import factory from "agentic-pdlc/eslint";
 
 export default tseslint.config(
   { ignores: ["dist/", "_site/", "node_modules/"] },
@@ -11,4 +12,5 @@ export default tseslint.config(
       globals: { console: "readonly", process: "readonly", URL: "readonly" },
     },
   },
+  ...factory(),
 );

@@ -1,8 +1,3 @@
-/**
- * The arrow key movement shared by Tabs and SegmentedControl, both of which
- * use roving tabindex: one tab stop for the group, arrows inside it.
- * Returns the next index, or null when the key is not a movement key.
- */
 export function nextRovingIndex(
   key: string,
   current: number,
@@ -26,13 +21,6 @@ export function nextRovingIndex(
   return null;
 }
 
-/**
- * The index that owns the group's single tab stop: the selected item, or the
- * first enabled one when the selection is disabled or missing. A disabled
- * button cannot take focus, so leaving the stop on it would make the whole
- * group unreachable by keyboard. When nothing is enabled the stop stays on the
- * selected item (or the first), since there is nothing better to point at.
- */
 export function rovingTabStop(
   selected: number,
   enabled: readonly boolean[],

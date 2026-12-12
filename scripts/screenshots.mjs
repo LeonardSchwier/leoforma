@@ -1,6 +1,3 @@
-// Generates docs/screenshots/*.png from the component gallery in site/.
-// Run: npm run screenshots (builds dist/, builds the gallery, drives Chromium
-// through Playwright; a browser needs `npx playwright install chromium` once).
 import { execFileSync } from "node:child_process";
 import { mkdirSync, statSync } from "node:fs";
 import { createServer } from "node:http";

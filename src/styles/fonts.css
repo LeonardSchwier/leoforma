@@ -1,8 +1,3 @@
-/* Bundled faces only, so a host with a strict font-src 'self' CSP and no network
- * still renders them. Each family is split by unicode-range: a browser fetches
- * only the subsets the page uses, and the fonts stack falls through to system
- * faces for scripts outside these subsets. Licenses sit next to the files. */
-
 @font-face {
   font-family: "Figtree";
   font-style: normal;
