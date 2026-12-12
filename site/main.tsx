@@ -30,7 +30,6 @@ const theme = params.get("theme");
 if (theme === "light" || theme === "dark") {
   document.documentElement.setAttribute("data-theme", theme);
 }
-// The gallery shows the Adwaita theme unless ?palette=folio or ?palette=nordic asks otherwise.
 const palette = params.get("palette") ?? "adwaita";
 if (palette !== "folio") document.documentElement.setAttribute("data-palette", palette);
 const only = params.get("only");
