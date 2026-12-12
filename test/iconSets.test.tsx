@@ -66,4 +66,24 @@ describe("icon sets", () => {
     expect(build).toContain(':root[data-icon-set="${name}"]');
     expect(build).toContain("mask-image: ${url}");
   });
+
+  it("turns the Adwaita set on under the Adwaita palette unless data-icon-set is present", () => {
+    const css = read("dist/icons.css");
+    const byPalette = ':root[data-palette="adwaita"]:not([data-icon-set]) .ds-icon[data-icon="close"]';
+    expect(ICON_SETS.adwaita!.defaultFor).toBe("adwaita");
+    expect(css).toContain(`${byPalette} {\n  -webkit-mask-image: url("./icons/adwaita/window-close-symbolic.svg");`);
+    for (const icon of Object.keys(ICON_SETS.adwaita!.files)) {
+      expect(css, icon).toContain(`:root[data-palette="adwaita"]:not([data-icon-set]) .ds-icon[data-icon="${icon}"] > *`);
+      expect(css, icon).toContain(`:root[data-icon-set="adwaita"] .ds-icon[data-icon="${icon}"] > *`);
+    }
+  });
+
+  it("leaves Folio and Nordic on the inline shapes", () => {
+    const css = read("dist/icons.css");
+    expect(css).not.toContain('data-palette="folio"');
+    expect(css).not.toContain('data-palette="nordic"');
+    for (const set of Object.values(ICON_SETS)) {
+      expect(["adwaita", undefined]).toContain(set.defaultFor);
+    }
+  });
 });

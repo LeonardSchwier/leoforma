@@ -2,12 +2,14 @@ import type { IconName } from "../components/icons";
 
 export interface IconSet {
   directory: string;
+  defaultFor?: string;
   files: Partial<Record<IconName, string>>;
 }
 
 export const ICON_SETS: Record<string, IconSet> = {
   adwaita: {
     directory: "adwaita",
+    defaultFor: "adwaita",
     files: {
       close: "window-close-symbolic.svg",
       chevronDown: "pan-down-symbolic.svg",
