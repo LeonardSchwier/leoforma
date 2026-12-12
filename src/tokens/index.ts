@@ -1,3 +1,5 @@
+import type { AccentName } from "../shell";
+
 export interface ColorRoles {
   canvas: string;
   panel: string;
@@ -22,6 +24,11 @@ export interface ColorRoles {
   ornament: string;
 }
 
+export type AccentRoles = Pick<
+  ColorRoles,
+  "accent" | "accentHover" | "accentSoft" | "onAccent" | "focus"
+>;
+
 export type ThemeName = "folio" | "nordic" | "adwaita";
 export type ColorMode = "light" | "dark";
 
@@ -45,8 +52,44 @@ export interface Theme {
   scale?: ThemeScale;
   color: Record<ColorMode, ColorRoles>;
   highContrast?: Record<ColorMode, ColorRoles>;
+  accents?: Partial<Record<AccentName, Record<ColorMode, AccentRoles>>>;
   elevation: Record<ColorMode, Elevation>;
 }
+
+const adwaitaAccents: Record<Exclude<AccentName, "blue">, Record<ColorMode, AccentRoles>> = {
+  teal: {
+    light: { accent: "#1a7383", accentHover: "#176876", accentSoft: "#e4eef0", onAccent: "#ffffff", focus: "#1a7383" },
+    dark: { accent: "#7bdff4", accentHover: "#95e5f6", accentSoft: "#30444a", onAccent: "#1d1d20", focus: "#7bdff4" },
+  },
+  green: {
+    light: { accent: "#2f783c", accentHover: "#2a6c36", accentSoft: "#e6efe8", onAccent: "#ffffff", focus: "#2f783c" },
+    dark: { accent: "#8de698", accentHover: "#a4ebad", accentSoft: "#334538", onAccent: "#1d1d20", focus: "#8de698" },
+  },
+  yellow: {
+    light: { accent: "#8e6100", accentHover: "#805700", accentSoft: "#f1ece0", onAccent: "#ffffff", focus: "#8e6100" },
+    dark: { accent: "#ffc057", accentHover: "#ffcd79", accentSoft: "#4a3e2b", onAccent: "#1d1d20", focus: "#ffc057" },
+  },
+  orange: {
+    light: { accent: "#b64600", accentHover: "#a43f00", accentSoft: "#f6e9e0", onAccent: "#ffffff", focus: "#b64600" },
+    dark: { accent: "#ff9c5b", accentHover: "#ffb07c", accentSoft: "#4a362c", onAccent: "#1d1d20", focus: "#ff9c5b" },
+  },
+  red: {
+    light: { accent: "#c82739", accentHover: "#b42333", accentSoft: "#f8e5e7", onAccent: "#ffffff", focus: "#c82739" },
+    dark: { accent: "#ff888c", accentHover: "#ffa0a3", accentSoft: "#4a3236", onAccent: "#1d1d20", focus: "#ff888c" },
+  },
+  pink: {
+    light: { accent: "#a44b76", accentHover: "#94446a", accentSoft: "#f4e9ef", onAccent: "#ffffff", focus: "#a44b76" },
+    dark: { accent: "#ffa0d8", accentHover: "#ffb3e0", accentSoft: "#4a3745", onAccent: "#1d1d20", focus: "#ffa0d8" },
+  },
+  purple: {
+    light: { accent: "#9141ac", accentHover: "#833b9b", accentSoft: "#f2e8f5", onAccent: "#ffffff", focus: "#9141ac" },
+    dark: { accent: "#fba7ff", accentHover: "#fcb9ff", accentSoft: "#49394d", onAccent: "#1d1d20", focus: "#fba7ff" },
+  },
+  slate: {
+    light: { accent: "#5b6b7b", accentHover: "#52606f", accentSoft: "#ebedef", onAccent: "#ffffff", focus: "#5b6b7b" },
+    dark: { accent: "#bbd1e5", accentHover: "#c9daea", accentSoft: "#3d4147", onAccent: "#1d1d20", focus: "#bbd1e5" },
+  },
+};
 
 export const themes: Record<ThemeName, Theme> = {
   folio: {
@@ -286,6 +329,7 @@ export const themes: Record<ThemeName, Theme> = {
       ornament: "#8cc4ff",
     },
     },
+    accents: adwaitaAccents,
     elevation: {
       light: {
         low: "0 0 0 1px rgb(0 0 6 / 0.03), 0 1px 3px 1px rgb(0 0 6 / 0.07), 0 2px 6px 2px rgb(0 0 6 / 0.03)",

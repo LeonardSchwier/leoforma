@@ -3,6 +3,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { themes, type ColorMode, type ColorRoles, type ThemeName } from "../src/tokens";
 import { contrastRatio } from "../src/tokens/contrast";
+import type { AccentName } from "../src/shell";
 
 type Role = keyof ColorRoles;
 const SURFACES: Role[] = ["canvas", "panel", "raised", "sunken", "hover", "selected"];
@@ -81,6 +82,29 @@ describe("busy button focus ring", () => {
         const roles = themes[themeName].color[mode];
         const ring = blend(roles.focus, roles[surface], opacity);
         expect(contrastRatio(ring, roles[surface])).toBeGreaterThanOrEqual(3);
+      });
+    }
+  }
+});
+
+describe("Adwaita accent colours", () => {
+  const accents = themes.adwaita.accents ?? {};
+  const names = Object.keys(accents) as AccentName[];
+  const ACCENT_PAIRS = PAIRS.filter(([fg, bg]) => /ccent|focus/.test(fg + bg));
+
+  it("covers the eight non-default GNOME accents", () => {
+    expect([...names].sort()).toEqual(
+      ["green", "orange", "pink", "purple", "red", "slate", "teal", "yellow"],
+    );
+  });
+
+  for (const name of names) {
+    for (const mode of ["light", "dark"] as ColorMode[]) {
+      const roles: ColorRoles = { ...themes.adwaita.color[mode], ...accents[name]![mode] };
+      describe(`${name} ${mode}`, () => {
+        it.each(ACCENT_PAIRS)("%s on %s reaches %d:1", (fg, bg, min) => {
+          expect(contrastRatio(roles[fg], roles[bg])).toBeGreaterThanOrEqual(min);
+        });
       });
     }
   }

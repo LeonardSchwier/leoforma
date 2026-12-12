@@ -65,7 +65,7 @@
     "agentic-pdlc": "github:LeonardSchwier/agentic-pdlc#v1.1.0",
     "axe-core": "^4.14.1",
     "eslint": "^10.16.0",
-    "jsdom": "^26.1.0",
+    "jsdom": "^31.0.1",
     "playwright": "^1.65.1",
     "preact": "^11.2.0",
     "typescript": "^5.9.0",

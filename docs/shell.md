@@ -54,6 +54,10 @@ const stop = watchShellAppearance(window, { onChange: (a) => console.debug(a.col
 
 `watchShellAppearance` applies `window.__LEOFORMA_SHELL__` if the host set it before the page scripts ran, and installs `window.__leoformaShellUpdate(payload)`. The host calls that function (for example through `webview.eval`) whenever a setting changes; invalid payloads are ignored. `initialKey` and `hookKey` rename the two globals. The returned function removes the hook, and only if it is still the one this call installed.
 
+## Accent colours
+
+With `data-palette="adwaita"`, `data-accent` recolours the accent roles (`--ds-color-accent`, `-accent-hover`, `-accent-soft`, `-on-accent` and `-focus`) for the nine GNOME accents, in light and dark. `blue` is the theme's own accent, so it needs no override. The colours start from the GNOME values and are darkened (light) or kept light with dark text (dark) until filled buttons, accent text and focus rings reach WCAG AA; `test/contrast.test.ts` checks every accent in both modes. They follow `data-theme`, or the operating system when it is absent. Folio and Nordic ignore `data-accent`.
+
 ## High contrast
 
 With `data-palette="adwaita"`, `data-contrast="high"` swaps the colour roles for a high-contrast palette in light and dark (white on black text and borders, dark blue or light blue accents), whatever `data-accent` says; it follows `data-theme` or the operating system like the normal palette. Text and accent colours reach 7:1 on every surface (WCAG AAA), focus rings and borders 4.5:1, and `test/contrast.test.ts` checks that. High contrast also draws borders on fields and linked buttons at 60% of the text colour and widens focus rings from 2 px to 3 px. The wider ring is applied under `@media (forced-colors: active)` too, so Windows High Contrast and the GNOME high-contrast setting give the same ring; every other forced-colors rule is unchanged. Folio and Nordic ignore `data-contrast`.
