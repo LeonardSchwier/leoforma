@@ -49,6 +49,21 @@ describe("build output", () => {
     expect(css).not.toContain('[data-palette="nordic"][data-contrast=');
   });
 
+  it("emits per-accent high-contrast colours after the high-contrast palette, for every mode", () => {
+    const css = read("tokens.css");
+    const accents = themes.adwaita.highContrastAccents!;
+    const high = ':root[data-palette="adwaita"][data-contrast="high"]';
+    for (const [name, modes] of Object.entries(accents)) {
+      const base = `${high}[data-accent="${name}"]`;
+      expect(css).toContain(`${base} {\n  --ds-color-accent: ${modes.light!.accent};`);
+      expect(css).toContain(`${base}[data-theme="dark"] {\n  --ds-color-accent: ${modes.dark!.accent};`);
+      expect(css).toContain(`${base}:not([data-theme="light"]) {\n    --ds-color-accent: ${modes.dark!.accent};`);
+      expect(css.indexOf(base)).toBeGreaterThan(css.indexOf(`${high} {`));
+    }
+    expect(css).not.toContain('[data-palette="nordic"][data-contrast="high"][data-accent');
+    expect(css).not.toContain('[data-palette="folio"][data-contrast="high"][data-accent');
+  });
+
   it("selects themes through OS preference, data-theme, and data-palette", () => {
     const css = read("tokens.css");
     expect(css).toContain("@media (prefers-color-scheme: dark)");

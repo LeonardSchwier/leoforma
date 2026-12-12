@@ -157,3 +157,44 @@ describe("Adwaita high contrast", () => {
     expect(themes.nordic.highContrast).toBeUndefined();
   });
 });
+
+describe("Adwaita high-contrast accent colours", () => {
+  const accents = themes.adwaita.highContrastAccents ?? {};
+  const names = Object.keys(accents) as AccentName[];
+  const ACCENT_PAIRS: [Role, Role, number][] = [
+    ...CONTROL_SURFACES.flatMap((s): [Role, Role, number][] => [
+      ["accent", s, 7],
+      ["focus", s, 4.5],
+    ]),
+    ["onAccent", "accent", 7],
+    ["onAccent", "accentHover", 7],
+    ["accent", "accentSoft", 7],
+    ["text", "accentSoft", 7],
+  ];
+
+  it("covers the same accents as the normal palette", () => {
+    expect([...names].sort()).toEqual(Object.keys(themes.adwaita.accents ?? {}).sort());
+  });
+
+  for (const name of names) {
+    for (const mode of ["light", "dark"] as ColorMode[]) {
+      const roles: ColorRoles = { ...themes.adwaita.highContrast![mode], ...accents[name]![mode] };
+      describe(`${name} ${mode}`, () => {
+        it.each(ACCENT_PAIRS)("%s on %s reaches %d:1", (fg, bg, min) => {
+          expect(contrastRatio(roles[fg], roles[bg])).toBeGreaterThanOrEqual(min);
+        });
+
+        it("keeps the accent on the other high-contrast surfaces at 7:1", () => {
+          for (const surface of SURFACES) {
+            expect(contrastRatio(roles.accent, roles[surface]), surface).toBeGreaterThanOrEqual(7);
+          }
+        });
+      });
+    }
+  }
+
+  it("is set by Adwaita only", () => {
+    expect(themes.folio.highContrastAccents).toBeUndefined();
+    expect(themes.nordic.highContrastAccents).toBeUndefined();
+  });
+});

@@ -53,6 +53,7 @@ export interface Theme {
   color: Record<ColorMode, ColorRoles>;
   highContrast?: Record<ColorMode, ColorRoles>;
   accents?: Partial<Record<AccentName, Record<ColorMode, AccentRoles>>>;
+  highContrastAccents?: Partial<Record<AccentName, Record<ColorMode, AccentRoles>>>;
   elevation: Record<ColorMode, Elevation>;
 }
 
@@ -88,6 +89,41 @@ const adwaitaAccents: Record<Exclude<AccentName, "blue">, Record<ColorMode, Acce
   slate: {
     light: { accent: "#5b6b7b", accentHover: "#52606f", accentSoft: "#ebedef", onAccent: "#ffffff", focus: "#5b6b7b" },
     dark: { accent: "#bbd1e5", accentHover: "#c9daea", accentSoft: "#3d4147", onAccent: "#1d1d20", focus: "#bbd1e5" },
+  },
+};
+
+const adwaitaHighContrastAccents: Record<Exclude<AccentName, "blue">, Record<ColorMode, AccentRoles>> = {
+  teal: {
+    light: { accent: "#0f434d", accentHover: "#0a2d33", accentSoft: "#e7eced", onAccent: "#ffffff", focus: "#0f434d" },
+    dark: { accent: "#7bdff4", accentHover: "#a1e8f7", accentSoft: "#192d31", onAccent: "#000000", focus: "#a1e8f7" },
+  },
+  green: {
+    light: { accent: "#1b4523", accentHover: "#132f18", accentSoft: "#e8ece9", onAccent: "#ffffff", focus: "#1b4523" },
+    dark: { accent: "#8de698", accentHover: "#aeedb6", accentSoft: "#1c2e1e", onAccent: "#000000", focus: "#aeedb6" },
+  },
+  yellow: {
+    light: { accent: "#523800", accentHover: "#332300", accentSoft: "#eeebe6", onAccent: "#ffffff", focus: "#523800" },
+    dark: { accent: "#ffc057", accentHover: "#ffcf80", accentSoft: "#332611", onAccent: "#000000", focus: "#ffcf80" },
+  },
+  orange: {
+    light: { accent: "#6b2900", accentHover: "#4c1d00", accentSoft: "#f0eae6", onAccent: "#ffffff", focus: "#6b2900" },
+    dark: { accent: "#ffbd91", accentHover: "#ffd5ba", accentSoft: "#33261d", onAccent: "#000000", focus: "#ffd5ba" },
+  },
+  red: {
+    light: { accent: "#781722", accentHover: "#5e121b", accentSoft: "#f2e8e9", onAccent: "#ffffff", focus: "#781722" },
+    dark: { accent: "#ffbabc", accentHover: "#ffe3e4", accentSoft: "#332526", onAccent: "#000000", focus: "#ffe3e4" },
+  },
+  pink: {
+    light: { accent: "#602c45", accentHover: "#4b2236", accentSoft: "#efeaec", onAccent: "#ffffff", focus: "#602c45" },
+    dark: { accent: "#ffb5e1", accentHover: "#ffdef2", accentSoft: "#33242d", onAccent: "#000000", focus: "#ffdef2" },
+  },
+  purple: {
+    light: { accent: "#59286a", accentHover: "#472054", accentSoft: "#eeeaf0", onAccent: "#ffffff", focus: "#59286a" },
+    dark: { accent: "#fcb2ff", accentHover: "#fddbff", accentSoft: "#322433", onAccent: "#000000", focus: "#fddbff" },
+  },
+  slate: {
+    light: { accent: "#353e47", accentHover: "#282f36", accentSoft: "#ebeced", onAccent: "#ffffff", focus: "#353e47" },
+    dark: { accent: "#bbd1e5", accentHover: "#d9e5f0", accentSoft: "#252a2e", onAccent: "#000000", focus: "#d9e5f0" },
   },
 };
 
@@ -330,6 +366,7 @@ export const themes: Record<ThemeName, Theme> = {
     },
     },
     accents: adwaitaAccents,
+    highContrastAccents: adwaitaHighContrastAccents,
     elevation: {
       light: {
         low: "0 0 0 1px rgb(0 0 6 / 0.03), 0 1px 3px 1px rgb(0 0 6 / 0.07), 0 2px 6px 2px rgb(0 0 6 / 0.03)",
