@@ -48,7 +48,7 @@ Button, IconButton, Spinner, SegmentedControl, Tabs, Menu, Tooltip, Dialog, Toas
 
 ### Gallery
 
-Screenshots are generated from the repository's own gallery page (`site/`) with Playwright, using fictional content: `npm run screenshots`.
+Screenshots are generated from the repository's own gallery page (`site/`) with Playwright, using fictional content: `npm run screenshots`. They show the Adwaita theme; add `?palette=folio` or `?palette=nordic` to the gallery URL to see the others.
 
 | Component | Light | Dark |
 | --- | --- | --- |
