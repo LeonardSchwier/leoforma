@@ -118,6 +118,12 @@
     animation-duration: 4s;
   }
 }
+:root[data-reduced-motion] .ds-spinner {
+  animation-duration: 4s;
+}
+:root[data-reduced-motion] .ds-sheet {
+  animation: none;
+}
 @keyframes ds-spin {
   to {
     transform: rotate(360deg);
@@ -733,7 +739,7 @@
   --adw-inner-line: rgb(255 255 255 / 0.07);
   --adw-knob-shadow: 0 2px 4px rgb(0 0 6 / 0.2);
   --adw-popover-shadow: 0 0 0 1px rgb(0 0 0 / 0.05), 0 1px 5px 1px rgb(0 0 0 / 0.09), 0 2px 14px 3px rgb(0 0 0 / 0.05);
-  font-size: 0.9167rem;
+  font-size: calc(0.9167rem * var(--ds-shell-text-scale, 1));
 }
 :root[data-palette="adwaita"] body {
   line-height: normal;
