@@ -18,3 +18,19 @@ Source: [`icons.tsx`](../../src/components/icons.tsx).
 <!-- /props -->
 
 Accessibility: without `title` an icon is `aria-hidden`, for use inside a control that already has a name. With `title` it is an image with that accessible name.
+
+## Icon sets
+
+The inline SVG shapes are the default set. A second set can be switched on for the whole page:
+
+```html
+<html data-icon-set="adwaita">
+```
+
+Leoforma then shows 18 of the 28 icons (`close`, `chevronDown`, `chevronRight`, `menu`, `search`, `plus`, `moreHorizontal`, `check`, `folder`, `fileText`, `settings`, `helpCircle`, `warningTriangle`, `alertCircle`, `panelRight`, `columns`, `eye`, `task`) from the GNOME Adwaita symbolic icons. The other ten (`bookmark`, `bookmarkFilled`, `tag`, `graph`, `command`, `spinner`, `code`, `collections`, `outline`, `swapGroups`) have no Adwaita counterpart and keep their inline shape, so a page never shows a missing icon. The attribute is independent of `data-palette`: the Adwaita theme does not turn the set on by itself.
+
+How it works: `Icon` renders `data-icon="<name>"`; `dist/icons.css` (also part of `styles.css`, and importable as `@leonardschwier/leoforma/icons.css`) hides the inline shape of a mapped icon and paints the set's file through a CSS mask in `currentColor`, so colour, size, `title` and `aria-hidden` behave as before. Forced colours show the icon in `CanvasText`. The files are loaded from `dist/icons/<set>/` relative to the stylesheet, so a bundler such as Vite copies or inlines them.
+
+To add or swap a set, add an entry to `ICON_SETS` in `src/icons/sets.ts` (a folder under `src/icons/` and a map from `IconName` to file name), put the licence files in that folder and list them in `THIRD-PARTY-NOTICES.md`; the build generates the rules.
+
+Licence: the Adwaita files are copied unmodified from adwaita-icon-theme 50.0 (LGPL-3.0 or CC-BY-SA-3.0-US, used here under CC-BY-SA-3.0-US, attribution "GNOME Project"). They stay under that licence, separate from the MIT licence of the code; see [THIRD-PARTY-NOTICES.md](../../THIRD-PARTY-NOTICES.md) and `src/icons/adwaita/NOTICE.md`.

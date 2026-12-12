@@ -166,6 +166,7 @@ export function Icon({ name, size = 20, className, title }: IconProps): JSX.Elem
   return (
     <svg
       class={className ? `ds-icon ${className}` : "ds-icon"}
+      data-icon={name}
       width={size}
       height={size}
       viewBox="0 0 24 24"
