@@ -1,12 +1,12 @@
 import { cloneElement, isValidElement } from "preact";
-import type { JSX, VNode } from "preact";
+import type { HTMLAttributes, JSX, TargetedFocusEvent, TargetedMouseEvent, VNode } from "preact";
 import { useRef, useState } from "preact/hooks";
 import { isImeKeyPress } from "./keyboard";
 import { useGlobalListener, useShowingTooltip, useTimer } from "./hooks";
 
 export type TooltipPlacement = "top" | "bottom" | "left" | "right";
 
-type TriggerProps = JSX.HTMLAttributes<HTMLElement> & {
+type TriggerProps = HTMLAttributes<HTMLElement> & {
   "aria-describedby"?: string;
 };
 
@@ -90,7 +90,7 @@ export function Tooltip({
     "aria-describedby": showing
       ? [childProps["aria-describedby"], id].filter(Boolean).join(" ")
       : childProps["aria-describedby"],
-    onMouseEnter: (event: JSX.TargetedMouseEvent<HTMLElement>) => {
+    onMouseEnter: (event: TargetedMouseEvent<HTMLElement>) => {
       childProps.onMouseEnter?.(event);
       if (!active) return;
       triggerRef.current = event.currentTarget;
@@ -100,11 +100,11 @@ export function Tooltip({
         setOpen(true);
       }, delay);
     },
-    onMouseLeave: (event: JSX.TargetedMouseEvent<HTMLElement>) => {
+    onMouseLeave: (event: TargetedMouseEvent<HTMLElement>) => {
       childProps.onMouseLeave?.(event);
       leaveHover();
     },
-    onFocus: (event: JSX.TargetedFocusEvent<HTMLElement>) => {
+    onFocus: (event: TargetedFocusEvent<HTMLElement>) => {
       childProps.onFocus?.(event);
       if (!active) return;
       triggerRef.current = event.currentTarget;
@@ -112,7 +112,7 @@ export function Tooltip({
       clearTimer();
       setOpen(true);
     },
-    onBlur: (event: JSX.TargetedFocusEvent<HTMLElement>) => {
+    onBlur: (event: TargetedFocusEvent<HTMLElement>) => {
       childProps.onBlur?.(event);
       clearTimer();
       focusOpenedRef.current = false;

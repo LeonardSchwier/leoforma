@@ -72,7 +72,7 @@ export function useOverlayEntry(
 
 /** Lock page scrolling while mounted (counted, so stacked overlays are safe). */
 export function useScrollLock(): void {
-  useEffect(() => acquireScrollLock(), []);
+  useLayoutEffect(() => acquireScrollLock(), []);
 }
 
 /** Register a showing tooltip so an enclosing dialog can dismiss it first on Escape. */
@@ -117,7 +117,7 @@ export function useTimer(): Timer {
     };
   }
   const timer = timerRef.current;
-  useEffect(() => timer.clear, [timer]);
+  useLayoutEffect(() => timer.clear, [timer]);
   return timer;
 }
 

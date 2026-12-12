@@ -1,4 +1,4 @@
-import type { ComponentChildren, JSX } from "preact";
+import type { ComponentChildren, InputHTMLAttributes, JSX, SelectHTMLAttributes, TextareaHTMLAttributes } from "preact";
 import { useRef } from "preact/hooks";
 import { cx } from "./cx";
 
@@ -68,7 +68,7 @@ function Field({
   );
 }
 
-export type InputProps = FieldProps & JSX.InputHTMLAttributes<HTMLInputElement>;
+export type InputProps = FieldProps & InputHTMLAttributes<HTMLInputElement>;
 
 export function Input({
   label,
@@ -101,7 +101,7 @@ export function Input({
 }
 
 export type TextareaProps = FieldProps &
-  JSX.TextareaHTMLAttributes<HTMLTextAreaElement>;
+  TextareaHTMLAttributes<HTMLTextAreaElement>;
 
 export function Textarea({
   label,
@@ -140,7 +140,7 @@ export interface SelectOption {
 }
 
 export type SelectProps = FieldProps &
-  Omit<JSX.SelectHTMLAttributes<HTMLSelectElement>, "children"> & {
+  Omit<SelectHTMLAttributes<HTMLSelectElement>, "children" | "role"> & {
     options: readonly SelectOption[];
   };
 
@@ -186,8 +186,8 @@ export function Select({
 }
 
 export type CheckboxProps = Omit<
-  JSX.InputHTMLAttributes<HTMLInputElement>,
-  "type" | "label"
+  InputHTMLAttributes<HTMLInputElement>,
+  "type" | "label" | "role"
 > & { label: ComponentChildren };
 
 export function Checkbox({

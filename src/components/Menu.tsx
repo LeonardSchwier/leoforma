@@ -1,4 +1,4 @@
-import type { ComponentChildren, JSX } from "preact";
+import type { ComponentChildren, JSX, TargetedKeyboardEvent } from "preact";
 import { useRef, useState } from "preact/hooks";
 import { cx } from "./cx";
 import {
@@ -140,7 +140,7 @@ export function Menu({
   useGlobalListener("window", "blur", () => close(false), { enabled: open });
 
   function typeAhead(
-    event: JSX.TargetedKeyboardEvent<HTMLDivElement>,
+    event: TargetedKeyboardEvent<HTMLDivElement>,
     menu: HTMLElement,
   ) {
     const isSpace = event.key === " ";
@@ -181,14 +181,14 @@ export function Menu({
     if (match >= 0) available[match]?.focus();
   }
 
-  function onMenuKeyUp(event: JSX.TargetedKeyboardEvent<HTMLDivElement>) {
+  function onMenuKeyUp(event: TargetedKeyboardEvent<HTMLDivElement>) {
     if (event.key === " " && swallowSpaceUpRef.current) {
       swallowSpaceUpRef.current = false;
       event.preventDefault();
     }
   }
 
-  function onMenuKeyDown(event: JSX.TargetedKeyboardEvent<HTMLDivElement>) {
+  function onMenuKeyDown(event: TargetedKeyboardEvent<HTMLDivElement>) {
     const menu = menuRef.current;
     if (!menu) return;
     if (event.key === "Escape") {

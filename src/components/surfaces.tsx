@@ -1,10 +1,10 @@
-import type { ComponentChildren, JSX } from "preact";
+import type { ComponentChildren, HTMLAttributes, JSX } from "preact";
 import { useRef } from "preact/hooks";
 import { cx } from "./cx";
 
 export type BadgeTone = "neutral" | "accent" | "success" | "warning" | "danger";
 
-export interface BadgeProps extends JSX.HTMLAttributes<HTMLSpanElement> {
+export interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
   tone?: BadgeTone;
   children: ComponentChildren;
 }
@@ -31,7 +31,7 @@ export function Badge({
   );
 }
 
-export interface CardProps extends Omit<JSX.HTMLAttributes<HTMLElement>, "title"> {
+export interface CardProps extends Omit<JSX.IntrinsicElements["article"], "title"> {
   title?: ComponentChildren;
   raised?: boolean;
   children?: ComponentChildren;
