@@ -178,3 +178,32 @@ describe("forced-colors (Windows High Contrast)", () => {
     }
   });
 });
+
+describe("Adwaita high contrast and forced-colors parity", () => {
+  const section = css.slice(css.indexOf(':root[data-palette="adwaita"][data-contrast="high"] {'));
+  const highBlock = section.slice(0, section.indexOf("@media (forced-colors: active)"));
+  const highRules = parseRules(highBlock);
+
+  it("styles high contrast only through custom properties, border colours and outline width", () => {
+    expect(highRules.length).toBeGreaterThan(0);
+    for (const rule of highRules) {
+      for (const property of rule.declarations.keys()) {
+        expect(["border-color", "outline-width"].includes(property) || property.startsWith("--"), property).toBe(true);
+      }
+    }
+  });
+
+  it("gives every focus ring the same width under forced colors as under data-contrast=high", () => {
+    const widened = (rules: Rule[]) =>
+      new Set(
+        rules
+          .filter((rule) => rule.declarations.get("outline-width") === "3px")
+          .flatMap((rule) => rule.selectors)
+          .map((selector) => selector.replace(/\[data-contrast="high"\]/, "")),
+      );
+    const high = widened(highRules);
+    const forced = widened(forcedRules);
+    expect(high.size).toBeGreaterThan(5);
+    expect([...high].sort()).toEqual([...forced].sort());
+  });
+});

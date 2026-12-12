@@ -109,3 +109,51 @@ describe("Adwaita accent colours", () => {
     }
   }
 });
+
+describe("Adwaita high contrast", () => {
+  const HIGH_PAIRS: [Role, Role, number][] = [
+    ...SURFACES.flatMap((s): [Role, Role, number][] => [
+      ["text", s, 7],
+      ["textSecondary", s, 7],
+      ["textMuted", s, 7],
+    ]),
+    ...CONTROL_SURFACES.flatMap((s): [Role, Role, number][] => [
+      ["accent", s, 7],
+      ["success", s, 7],
+      ["warning", s, 7],
+      ["danger", s, 7],
+      ["focus", s, 4.5],
+      ["border", s, 4.5],
+      ["borderStrong", s, 4.5],
+    ]),
+    ["onAccent", "accent", 7],
+    ["onAccent", "accentHover", 7],
+    ["onDanger", "danger", 7],
+    ["accent", "accentSoft", 7],
+    ["text", "accentSoft", 7],
+  ];
+
+  for (const mode of ["light", "dark"] as ColorMode[]) {
+    const roles = themes.adwaita.highContrast![mode];
+    describe(mode, () => {
+      it.each(HIGH_PAIRS)("%s on %s reaches %d:1", (fg, bg, min) => {
+        expect(contrastRatio(roles[fg], roles[bg])).toBeGreaterThanOrEqual(min);
+      });
+
+      it("is stronger than the normal palette for text and borders", () => {
+        const normal = themes.adwaita.color[mode];
+        expect(contrastRatio(roles.border, roles.canvas)).toBeGreaterThan(
+          contrastRatio(normal.border, normal.canvas),
+        );
+        expect(contrastRatio(roles.textMuted, roles.canvas)).toBeGreaterThan(
+          contrastRatio(normal.textMuted, normal.canvas),
+        );
+      });
+    });
+  }
+
+  it("is set by Adwaita only", () => {
+    expect(themes.folio.highContrast).toBeUndefined();
+    expect(themes.nordic.highContrast).toBeUndefined();
+  });
+});

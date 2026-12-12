@@ -1064,3 +1064,40 @@
     background: CanvasText;
   }
 }
+
+:root[data-palette="adwaita"][data-contrast="high"] {
+  --adw-line: color-mix(in srgb, var(--ds-color-text) 60%, transparent);
+  --adw-trough: color-mix(in srgb, var(--ds-color-text) 45%, transparent);
+}
+:root[data-palette="adwaita"][data-contrast="high"] .ds-btn:focus-visible,
+:root[data-palette="adwaita"][data-contrast="high"] .ds-icon-btn:focus-visible,
+:root[data-palette="adwaita"][data-contrast="high"] .ds-tab:focus-visible,
+:root[data-palette="adwaita"][data-contrast="high"] .ds-segmented-option:focus-visible,
+:root[data-palette="adwaita"][data-contrast="high"] .ds-menu-item:focus-visible,
+:root[data-palette="adwaita"][data-contrast="high"] .ds-input:focus-visible,
+:root[data-palette="adwaita"][data-contrast="high"] .ds-select:focus-visible,
+:root[data-palette="adwaita"][data-contrast="high"] .ds-textarea:focus-visible,
+:root[data-palette="adwaita"][data-contrast="high"] .ds-checkbox-input:focus-visible,
+:root[data-palette="adwaita"][data-contrast="high"] .ds-switch-input:focus-visible {
+  outline-width: 3px;
+}
+:root[data-palette="adwaita"][data-contrast="high"] .ds-input:not([aria-invalid="true"]),
+:root[data-palette="adwaita"][data-contrast="high"] .ds-select:not([aria-invalid="true"]),
+:root[data-palette="adwaita"][data-contrast="high"] .ds-textarea:not([aria-invalid="true"]) {
+  border-color: var(--ds-color-border-strong);
+}
+
+@media (forced-colors: active) {
+  :root[data-palette="adwaita"] .ds-btn:focus-visible,
+  :root[data-palette="adwaita"] .ds-icon-btn:focus-visible,
+  :root[data-palette="adwaita"] .ds-tab:focus-visible,
+  :root[data-palette="adwaita"] .ds-segmented-option:focus-visible,
+  :root[data-palette="adwaita"] .ds-menu-item:focus-visible,
+  :root[data-palette="adwaita"] .ds-input:focus-visible,
+  :root[data-palette="adwaita"] .ds-select:focus-visible,
+  :root[data-palette="adwaita"] .ds-textarea:focus-visible,
+  :root[data-palette="adwaita"] .ds-checkbox-input:focus-visible,
+  :root[data-palette="adwaita"] .ds-switch-input:focus-visible {
+    outline-width: 3px;
+  }
+}
