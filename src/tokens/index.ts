@@ -30,11 +30,6 @@ export interface Elevation {
   high: string;
 }
 
-/**
- * Theme-wide (mode independent) replacements for the shared scales below.
- * A theme that sets none inherits the Folio defaults, so Folio and Nordic
- * are unaffected by themes that do.
- */
 export interface ThemeScale {
   radius?: Partial<Record<keyof typeof radius, string>>;
   font?: Partial<Record<keyof typeof font, string>>;
