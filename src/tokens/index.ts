@@ -22,11 +22,19 @@ export interface ColorRoles {
   onDanger: string;
   focus: string;
   ornament: string;
+  accentBg: string;
+  accentStandalone: string;
 }
 
 export type AccentRoles = Pick<
   ColorRoles,
-  "accent" | "accentHover" | "accentSoft" | "onAccent" | "focus"
+  | "accent"
+  | "accentHover"
+  | "accentSoft"
+  | "onAccent"
+  | "focus"
+  | "accentBg"
+  | "accentStandalone"
 >;
 
 export type ThemeName = "folio" | "nordic" | "adwaita";
@@ -59,71 +67,71 @@ export interface Theme {
 
 const adwaitaAccents: Record<Exclude<AccentName, "blue">, Record<ColorMode, AccentRoles>> = {
   teal: {
-    light: { accent: "#1a7383", accentHover: "#176876", accentSoft: "#e4eef0", onAccent: "#ffffff", focus: "#1a7383" },
-    dark: { accent: "#7bdff4", accentHover: "#95e5f6", accentSoft: "#30444a", onAccent: "#1d1d20", focus: "#7bdff4" },
+    light: { accent: "#1a7383", accentHover: "#176876", accentSoft: "#e4eef0", onAccent: "#ffffff", focus: "#1a7383", accentBg: "#2190a4", accentStandalone: "#007184" },
+    dark: { accent: "#7bdff4", accentHover: "#95e5f6", accentSoft: "#30444a", onAccent: "#1d1d20", focus: "#7bdff4", accentBg: "#2190a4", accentStandalone: "#7bdff4" },
   },
   green: {
-    light: { accent: "#2f783c", accentHover: "#2a6c36", accentSoft: "#e6efe8", onAccent: "#ffffff", focus: "#2f783c" },
-    dark: { accent: "#8de698", accentHover: "#a4ebad", accentSoft: "#334538", onAccent: "#1d1d20", focus: "#8de698" },
+    light: { accent: "#2f783c", accentHover: "#2a6c36", accentSoft: "#e6efe8", onAccent: "#ffffff", focus: "#2f783c", accentBg: "#3a944a", accentStandalone: "#15772e" },
+    dark: { accent: "#8de698", accentHover: "#a4ebad", accentSoft: "#334538", onAccent: "#1d1d20", focus: "#8de698", accentBg: "#3a944a", accentStandalone: "#8de698" },
   },
   yellow: {
-    light: { accent: "#8e6100", accentHover: "#805700", accentSoft: "#f1ece0", onAccent: "#ffffff", focus: "#8e6100" },
-    dark: { accent: "#ffc057", accentHover: "#ffcd79", accentSoft: "#4a3e2b", onAccent: "#1d1d20", focus: "#ffc057" },
+    light: { accent: "#8e6100", accentHover: "#805700", accentSoft: "#f1ece0", onAccent: "#ffffff", focus: "#8e6100", accentBg: "#c88800", accentStandalone: "#905300" },
+    dark: { accent: "#ffc057", accentHover: "#ffcd79", accentSoft: "#4a3e2b", onAccent: "#1d1d20", focus: "#ffc057", accentBg: "#c88800", accentStandalone: "#ffc057" },
   },
   orange: {
-    light: { accent: "#b64600", accentHover: "#a43f00", accentSoft: "#f6e9e0", onAccent: "#ffffff", focus: "#b64600" },
-    dark: { accent: "#ff9c5b", accentHover: "#ffb07c", accentSoft: "#4a362c", onAccent: "#1d1d20", focus: "#ff9c5b" },
+    light: { accent: "#b64600", accentHover: "#a43f00", accentSoft: "#f6e9e0", onAccent: "#ffffff", focus: "#b64600", accentBg: "#ed5b00", accentStandalone: "#b62200" },
+    dark: { accent: "#ff9c5b", accentHover: "#ffb07c", accentSoft: "#4a362c", onAccent: "#1d1d20", focus: "#ff9c5b", accentBg: "#ed5b00", accentStandalone: "#ff9c5b" },
   },
   red: {
-    light: { accent: "#c82739", accentHover: "#b42333", accentSoft: "#f8e5e7", onAccent: "#ffffff", focus: "#c82739" },
-    dark: { accent: "#ff888c", accentHover: "#ffa0a3", accentSoft: "#4a3236", onAccent: "#1d1d20", focus: "#ff888c" },
+    light: { accent: "#c82739", accentHover: "#b42333", accentSoft: "#f8e5e7", onAccent: "#ffffff", focus: "#c82739", accentBg: "#e62d42", accentStandalone: "#c00023" },
+    dark: { accent: "#ff888c", accentHover: "#ffa0a3", accentSoft: "#4a3236", onAccent: "#1d1d20", focus: "#ff888c", accentBg: "#e62d42", accentStandalone: "#ff888c" },
   },
   pink: {
-    light: { accent: "#a44b76", accentHover: "#94446a", accentSoft: "#f4e9ef", onAccent: "#ffffff", focus: "#a44b76" },
-    dark: { accent: "#ffa0d8", accentHover: "#ffb3e0", accentSoft: "#4a3745", onAccent: "#1d1d20", focus: "#ffa0d8" },
+    light: { accent: "#a44b76", accentHover: "#94446a", accentSoft: "#f4e9ef", onAccent: "#ffffff", focus: "#a44b76", accentBg: "#d56199", accentStandalone: "#a2326c" },
+    dark: { accent: "#ffa0d8", accentHover: "#ffb3e0", accentSoft: "#4a3745", onAccent: "#1d1d20", focus: "#ffa0d8", accentBg: "#d56199", accentStandalone: "#ffa0d8" },
   },
   purple: {
-    light: { accent: "#9141ac", accentHover: "#833b9b", accentSoft: "#f2e8f5", onAccent: "#ffffff", focus: "#9141ac" },
-    dark: { accent: "#fba7ff", accentHover: "#fcb9ff", accentSoft: "#49394d", onAccent: "#1d1d20", focus: "#fba7ff" },
+    light: { accent: "#9141ac", accentHover: "#833b9b", accentSoft: "#f2e8f5", onAccent: "#ffffff", focus: "#9141ac", accentBg: "#9141ac", accentStandalone: "#8939a4" },
+    dark: { accent: "#fba7ff", accentHover: "#fcb9ff", accentSoft: "#49394d", onAccent: "#1d1d20", focus: "#fba7ff", accentBg: "#9141ac", accentStandalone: "#fba7ff" },
   },
   slate: {
-    light: { accent: "#5b6b7b", accentHover: "#52606f", accentSoft: "#ebedef", onAccent: "#ffffff", focus: "#5b6b7b" },
-    dark: { accent: "#bbd1e5", accentHover: "#c9daea", accentSoft: "#3d4147", onAccent: "#1d1d20", focus: "#bbd1e5" },
+    light: { accent: "#5b6b7b", accentHover: "#52606f", accentSoft: "#ebedef", onAccent: "#ffffff", focus: "#5b6b7b", accentBg: "#6f8396", accentStandalone: "#526678" },
+    dark: { accent: "#bbd1e5", accentHover: "#c9daea", accentSoft: "#3d4147", onAccent: "#1d1d20", focus: "#bbd1e5", accentBg: "#6f8396", accentStandalone: "#bbd1e5" },
   },
 };
 
 const adwaitaHighContrastAccents: Record<Exclude<AccentName, "blue">, Record<ColorMode, AccentRoles>> = {
   teal: {
-    light: { accent: "#0f434d", accentHover: "#0a2d33", accentSoft: "#e7eced", onAccent: "#ffffff", focus: "#0f434d" },
-    dark: { accent: "#7bdff4", accentHover: "#a1e8f7", accentSoft: "#192d31", onAccent: "#000000", focus: "#a1e8f7" },
+    light: { accent: "#0f434d", accentHover: "#0a2d33", accentSoft: "#e7eced", onAccent: "#ffffff", focus: "#0f434d", accentBg: "#2190a4", accentStandalone: "#007184" },
+    dark: { accent: "#7bdff4", accentHover: "#a1e8f7", accentSoft: "#192d31", onAccent: "#000000", focus: "#a1e8f7", accentBg: "#2190a4", accentStandalone: "#7bdff4" },
   },
   green: {
-    light: { accent: "#1b4523", accentHover: "#132f18", accentSoft: "#e8ece9", onAccent: "#ffffff", focus: "#1b4523" },
-    dark: { accent: "#8de698", accentHover: "#aeedb6", accentSoft: "#1c2e1e", onAccent: "#000000", focus: "#aeedb6" },
+    light: { accent: "#1b4523", accentHover: "#132f18", accentSoft: "#e8ece9", onAccent: "#ffffff", focus: "#1b4523", accentBg: "#3a944a", accentStandalone: "#15772e" },
+    dark: { accent: "#8de698", accentHover: "#aeedb6", accentSoft: "#1c2e1e", onAccent: "#000000", focus: "#aeedb6", accentBg: "#3a944a", accentStandalone: "#8de698" },
   },
   yellow: {
-    light: { accent: "#523800", accentHover: "#332300", accentSoft: "#eeebe6", onAccent: "#ffffff", focus: "#523800" },
-    dark: { accent: "#ffc057", accentHover: "#ffcf80", accentSoft: "#332611", onAccent: "#000000", focus: "#ffcf80" },
+    light: { accent: "#523800", accentHover: "#332300", accentSoft: "#eeebe6", onAccent: "#ffffff", focus: "#523800", accentBg: "#c88800", accentStandalone: "#905300" },
+    dark: { accent: "#ffc057", accentHover: "#ffcf80", accentSoft: "#332611", onAccent: "#000000", focus: "#ffcf80", accentBg: "#c88800", accentStandalone: "#ffc057" },
   },
   orange: {
-    light: { accent: "#6b2900", accentHover: "#4c1d00", accentSoft: "#f0eae6", onAccent: "#ffffff", focus: "#6b2900" },
-    dark: { accent: "#ffbd91", accentHover: "#ffd5ba", accentSoft: "#33261d", onAccent: "#000000", focus: "#ffd5ba" },
+    light: { accent: "#6b2900", accentHover: "#4c1d00", accentSoft: "#f0eae6", onAccent: "#ffffff", focus: "#6b2900", accentBg: "#ed5b00", accentStandalone: "#b62200" },
+    dark: { accent: "#ffbd91", accentHover: "#ffd5ba", accentSoft: "#33261d", onAccent: "#000000", focus: "#ffd5ba", accentBg: "#ed5b00", accentStandalone: "#ff9c5b" },
   },
   red: {
-    light: { accent: "#781722", accentHover: "#5e121b", accentSoft: "#f2e8e9", onAccent: "#ffffff", focus: "#781722" },
-    dark: { accent: "#ffbabc", accentHover: "#ffe3e4", accentSoft: "#332526", onAccent: "#000000", focus: "#ffe3e4" },
+    light: { accent: "#781722", accentHover: "#5e121b", accentSoft: "#f2e8e9", onAccent: "#ffffff", focus: "#781722", accentBg: "#e62d42", accentStandalone: "#c00023" },
+    dark: { accent: "#ffbabc", accentHover: "#ffe3e4", accentSoft: "#332526", onAccent: "#000000", focus: "#ffe3e4", accentBg: "#e62d42", accentStandalone: "#ff888c" },
   },
   pink: {
-    light: { accent: "#602c45", accentHover: "#4b2236", accentSoft: "#efeaec", onAccent: "#ffffff", focus: "#602c45" },
-    dark: { accent: "#ffb5e1", accentHover: "#ffdef2", accentSoft: "#33242d", onAccent: "#000000", focus: "#ffdef2" },
+    light: { accent: "#602c45", accentHover: "#4b2236", accentSoft: "#efeaec", onAccent: "#ffffff", focus: "#602c45", accentBg: "#d56199", accentStandalone: "#a2326c" },
+    dark: { accent: "#ffb5e1", accentHover: "#ffdef2", accentSoft: "#33242d", onAccent: "#000000", focus: "#ffdef2", accentBg: "#d56199", accentStandalone: "#ffa0d8" },
   },
   purple: {
-    light: { accent: "#59286a", accentHover: "#472054", accentSoft: "#eeeaf0", onAccent: "#ffffff", focus: "#59286a" },
-    dark: { accent: "#fcb2ff", accentHover: "#fddbff", accentSoft: "#322433", onAccent: "#000000", focus: "#fddbff" },
+    light: { accent: "#59286a", accentHover: "#472054", accentSoft: "#eeeaf0", onAccent: "#ffffff", focus: "#59286a", accentBg: "#9141ac", accentStandalone: "#8939a4" },
+    dark: { accent: "#fcb2ff", accentHover: "#fddbff", accentSoft: "#322433", onAccent: "#000000", focus: "#fddbff", accentBg: "#9141ac", accentStandalone: "#fba7ff" },
   },
   slate: {
-    light: { accent: "#353e47", accentHover: "#282f36", accentSoft: "#ebeced", onAccent: "#ffffff", focus: "#353e47" },
-    dark: { accent: "#bbd1e5", accentHover: "#d9e5f0", accentSoft: "#252a2e", onAccent: "#000000", focus: "#d9e5f0" },
+    light: { accent: "#353e47", accentHover: "#282f36", accentSoft: "#ebeced", onAccent: "#ffffff", focus: "#353e47", accentBg: "#6f8396", accentStandalone: "#526678" },
+    dark: { accent: "#bbd1e5", accentHover: "#d9e5f0", accentSoft: "#252a2e", onAccent: "#000000", focus: "#d9e5f0", accentBg: "#6f8396", accentStandalone: "#bbd1e5" },
   },
 };
 
@@ -155,6 +163,8 @@ export const themes: Record<ThemeName, Theme> = {
         onDanger: "#fffdf7",
         focus: "#1c5a74",
         ornament: "#bf9b5e",
+        accentBg: "#785618",
+        accentStandalone: "#785618",
       },
       dark: {
         canvas: "#131e25",
@@ -178,6 +188,8 @@ export const themes: Record<ThemeName, Theme> = {
         onDanger: "#1d0f0d",
         focus: "#7fbdd5",
         ornament: "#c9a566",
+        accentBg: "#d9b879",
+        accentStandalone: "#d9b879",
       },
     },
     elevation: {
@@ -218,6 +230,8 @@ export const themes: Record<ThemeName, Theme> = {
         onDanger: "#ffffff",
         focus: "#2c607e",
         ornament: "#8fa6b8",
+        accentBg: "#42637c",
+        accentStandalone: "#42637c",
       },
       dark: {
         canvas: "#1b2028",
@@ -241,6 +255,8 @@ export const themes: Record<ThemeName, Theme> = {
         onDanger: "#1e1111",
         focus: "#93c3e0",
         ornament: "#7f97a9",
+        accentBg: "#93b7d1",
+        accentStandalone: "#93b7d1",
       },
     },
     elevation: {
@@ -292,6 +308,8 @@ export const themes: Record<ThemeName, Theme> = {
         onDanger: "#ffffff",
         focus: "#0461be",
         ornament: "#99c1f1",
+        accentBg: "#3584e4",
+        accentStandalone: "#0461be",
       },
       dark: {
         canvas: "#222226",
@@ -315,6 +333,8 @@ export const themes: Record<ThemeName, Theme> = {
         onDanger: "#1d1d20",
         focus: "#81d0ff",
         ornament: "#62a0ea",
+        accentBg: "#3584e4",
+        accentStandalone: "#81d0ff",
       },
     },
     highContrast: {
@@ -340,6 +360,8 @@ export const themes: Record<ThemeName, Theme> = {
       onDanger: "#ffffff",
       focus: "#003f8f",
       ornament: "#003f8f",
+      accentBg: "#3584e4",
+      accentStandalone: "#0461be",
     },
     dark: {
       canvas: "#000000",
@@ -363,6 +385,8 @@ export const themes: Record<ThemeName, Theme> = {
       onDanger: "#000000",
       focus: "#b3d7ff",
       ornament: "#8cc4ff",
+      accentBg: "#3584e4",
+      accentStandalone: "#81d0ff",
     },
     },
     accents: adwaitaAccents,
