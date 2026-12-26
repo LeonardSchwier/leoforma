@@ -7,16 +7,17 @@ import type { AccentName } from "../src/shell";
 
 const root = join(__dirname, "..");
 
-// Which value a browser gives a custom property on <html>: highest specificity, then source order.
-// The stylesheet's only media blocks are top level, so the OS preference is applied by unwrapping them.
-function resolve(css: string, property: string, element: Element, osDark: boolean): string | undefined {
-  const flat = css
+function applyOsPreference(css: string, osDark: boolean): string {
+  return css
     .replace(/\/\*[\s\S]*?\*\//g, "")
     .replace(/@media \(([^)]*)\) \{([\s\S]*?)\n\}/g, (_, query: string, inner: string) =>
       query === "prefers-color-scheme: dark" && osDark ? inner : "",
     );
+}
+
+function cascadedValue(css: string, property: string, element: Element, osDark: boolean): string | undefined {
   let best: { weight: number; value: string } | undefined;
-  for (const [, selectors, body] of flat.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
+  for (const [, selectors, body] of applyOsPreference(css, osDark).matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
     const value = new RegExp(`${property}: ([^;]+);`).exec(body!)?.[1];
     if (value === undefined) continue;
     for (const selector of selectors!.split(",").map((s) => s.trim())) {
@@ -61,8 +62,8 @@ describe("native accent roles in tokens.css", () => {
             "data-contrast": contrast,
           });
           const state = `theme=${theme} osDark=${osDark} contrast=${contrast}`;
-          expect(resolve(css, "--ds-color-accent-bg", html, osDark), state).toBe(want.accentBg);
-          expect(resolve(css, "--ds-color-accent-standalone", html, osDark), state).toBe(want.accentStandalone);
+          expect(cascadedValue(css, "--ds-color-accent-bg", html, osDark), state).toBe(want.accentBg);
+          expect(cascadedValue(css, "--ds-color-accent-standalone", html, osDark), state).toBe(want.accentStandalone);
         }
       }
     }
@@ -72,8 +73,8 @@ describe("native accent roles in tokens.css", () => {
     const theme = themes[palette === "nordic" ? "nordic" : "folio"];
     for (const mode of ["light", "dark"] as ColorMode[]) {
       const html = element({ "data-palette": palette, "data-theme": mode, "data-accent": "teal", "data-contrast": "high" });
-      expect(resolve(css, "--ds-color-accent-bg", html, false)).toBe(theme.color[mode].accent);
-      expect(resolve(css, "--ds-color-accent", html, false)).toBe(theme.color[mode].accent);
+      expect(cascadedValue(css, "--ds-color-accent-bg", html, false)).toBe(theme.color[mode].accent);
+      expect(cascadedValue(css, "--ds-color-accent", html, false)).toBe(theme.color[mode].accent);
     }
   });
 });

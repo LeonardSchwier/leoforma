@@ -199,8 +199,7 @@ describe("Adwaita high-contrast accent colours", () => {
   });
 });
 
-// libadwaita's own accent colours, unadjusted: [accent-bg, standalone light, standalone dark].
-const LIBADWAITA: Record<AccentName, [string, string, string]> = {
+const UNADJUSTED_LIBADWAITA: Record<AccentName, [accentBg: string, standaloneLight: string, standaloneDark: string]> = {
   blue: ["#3584e4", "#0461be", "#81d0ff"],
   teal: ["#2190a4", "#007184", "#7bdff4"],
   green: ["#3a944a", "#15772e", "#8de698"],
@@ -218,20 +217,19 @@ describe("native libadwaita accent roles", () => {
     ...(high ? themes.adwaita.highContrastAccents : themes.adwaita.accents)?.[name]?.[mode],
   });
 
-  for (const name of Object.keys(LIBADWAITA) as AccentName[]) {
+  for (const name of Object.keys(UNADJUSTED_LIBADWAITA) as AccentName[]) {
     for (const mode of ["light", "dark"] as ColorMode[]) {
       for (const high of [false, true]) {
         describe(`${name} ${mode}${high ? " high contrast" : ""}`, () => {
           const roles = rolesFor(name, mode, high);
-          const [bg, light, dark] = LIBADWAITA[name];
+          const [bg, light, dark] = UNADJUSTED_LIBADWAITA[name];
 
           it("has exactly libadwaita's values, also under high contrast", () => {
             expect(roles.accentBg).toBe(bg);
             expect(roles.accentStandalone).toBe(mode === "light" ? light : dark);
           });
 
-          // 3:1, not 4.5:1: libadwaita's white on blue is 3.8:1 and on yellow 3.0:1.
-          it("keeps white on the accent background at 3:1", () => {
+          it("keeps white on the accent background at 3:1, not 4.5:1, as libadwaita yellow gives no more", () => {
             expect(contrastRatio("#ffffff", roles.accentBg)).toBeGreaterThanOrEqual(3);
           });
 
