@@ -198,3 +198,57 @@ describe("Adwaita high-contrast accent colours", () => {
     expect(themes.nordic.highContrastAccents).toBeUndefined();
   });
 });
+
+const UNADJUSTED_LIBADWAITA: Record<AccentName, [accentBg: string, standaloneLight: string, standaloneDark: string]> = {
+  blue: ["#3584e4", "#0461be", "#81d0ff"],
+  teal: ["#2190a4", "#007184", "#7bdff4"],
+  green: ["#3a944a", "#15772e", "#8de698"],
+  yellow: ["#c88800", "#905300", "#ffc057"],
+  orange: ["#ed5b00", "#b62200", "#ff9c5b"],
+  red: ["#e62d42", "#c00023", "#ff888c"],
+  pink: ["#d56199", "#a2326c", "#ffa0d8"],
+  purple: ["#9141ac", "#8939a4", "#fba7ff"],
+  slate: ["#6f8396", "#526678", "#bbd1e5"],
+};
+
+describe("native libadwaita accent roles", () => {
+  const rolesFor = (name: AccentName, mode: ColorMode, high: boolean): ColorRoles => ({
+    ...(high ? themes.adwaita.highContrast! : themes.adwaita.color)[mode],
+    ...(high ? themes.adwaita.highContrastAccents : themes.adwaita.accents)?.[name]?.[mode],
+  });
+
+  for (const name of Object.keys(UNADJUSTED_LIBADWAITA) as AccentName[]) {
+    for (const mode of ["light", "dark"] as ColorMode[]) {
+      for (const high of [false, true]) {
+        describe(`${name} ${mode}${high ? " high contrast" : ""}`, () => {
+          const roles = rolesFor(name, mode, high);
+          const [bg, light, dark] = UNADJUSTED_LIBADWAITA[name];
+
+          it("has exactly libadwaita's values, also under high contrast", () => {
+            expect(roles.accentBg).toBe(bg);
+            expect(roles.accentStandalone).toBe(mode === "light" ? light : dark);
+          });
+
+          it("keeps white on the accent background at 3:1, not 4.5:1, as libadwaita yellow gives no more", () => {
+            expect(contrastRatio("#ffffff", roles.accentBg)).toBeGreaterThanOrEqual(3);
+          });
+
+          it("reaches 4.5:1 standalone on control surfaces and 3:1 on every surface", () => {
+            for (const surface of SURFACES) {
+              const min = CONTROL_SURFACES.includes(surface) ? 4.5 : 3;
+              expect(contrastRatio(roles.accentStandalone, roles[surface]), surface).toBeGreaterThanOrEqual(min);
+            }
+          });
+        });
+      }
+    }
+  }
+
+  for (const themeName of ["folio", "nordic"] as ThemeName[]) {
+    it.each(["light", "dark"] as ColorMode[])(`${themeName} %s: both roles are the theme's own accent`, (mode) => {
+      const roles = themes[themeName].color[mode];
+      expect(roles.accentBg).toBe(roles.accent);
+      expect(roles.accentStandalone).toBe(roles.accent);
+    });
+  }
+});

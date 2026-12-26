@@ -58,6 +58,20 @@ const stop = watchShellAppearance(window, { onChange: (a) => console.debug(a.col
 
 With `data-palette="adwaita"`, `data-accent` recolours the accent roles (`--ds-color-accent`, `-accent-hover`, `-accent-soft`, `-on-accent` and `-focus`) for the nine GNOME accents, in light and dark. `blue` is the theme's own accent, so it needs no override. The colours start from the GNOME values and are darkened (light) or kept light with dark text (dark) until filled buttons, accent text and focus rings reach WCAG AA; `test/contrast.test.ts` checks every accent in both modes. They follow `data-theme`, or the operating system when it is absent. Folio and Nordic ignore `data-accent`.
 
+Two more roles carry libadwaita's accent colours unchanged, for an app that has to look like a native GNOME app: `--ds-color-accent-bg` (libadwaita's `--accent-bg-color`, the background of filled controls) and `--ds-color-accent-standalone` (libadwaita's `--accent-color`, the accent as text or focus ring on a neutral surface). They follow the same attributes as the roles above, and `data-contrast="high"` does not change them, as in libadwaita. Text on `-accent-bg` is white, as libadwaita's `--accent-fg-color` is; do not use `--ds-color-on-accent` there, which is dark in dark mode. White on these backgrounds is between 3.0:1 (yellow) and 5.9:1 (purple), blue about 3.8:1, so only purple reaches WCAG AA for normal text. `-accent-standalone` reaches 4.5:1 on `canvas`, `panel` and `raised` and 3:1 on every surface, not the 7:1 of the high-contrast accent. Where an app does not need the native look, use `--ds-color-accent` and its companions, which meet AA. Components of this library use only those. Folio and Nordic set both new roles to their own accent.
+
+| `data-accent` | `-accent-bg` | `-accent-standalone` light | dark |
+|---|---|---|---|
+| `blue` | `#3584e4` | `#0461be` | `#81d0ff` |
+| `teal` | `#2190a4` | `#007184` | `#7bdff4` |
+| `green` | `#3a944a` | `#15772e` | `#8de698` |
+| `yellow` | `#c88800` | `#905300` | `#ffc057` |
+| `orange` | `#ed5b00` | `#b62200` | `#ff9c5b` |
+| `red` | `#e62d42` | `#c00023` | `#ff888c` |
+| `pink` | `#d56199` | `#a2326c` | `#ffa0d8` |
+| `purple` | `#9141ac` | `#8939a4` | `#fba7ff` |
+| `slate` | `#6f8396` | `#526678` | `#bbd1e5` |
+
 ## High contrast
 
 With `data-palette="adwaita"`, `data-contrast="high"` swaps the colour roles for a high-contrast palette in light and dark (white on black text and borders, dark blue or light blue accents), and `data-accent` picks one of nine high-contrast variants of the accent (blue is the palette's own); it follows `data-theme` or the operating system like the normal palette. Text and accent colours reach 7:1 on every surface (WCAG AAA; filled buttons and `-on-accent` text too), focus rings and borders 4.5:1, and `test/contrast.test.ts` checks that. High contrast also draws borders on fields and linked buttons at 60% of the text colour and widens focus rings from 2 px to 3 px. The wider ring is applied under `@media (forced-colors: active)` too, so Windows High Contrast and the GNOME high-contrast setting give the same ring; every other forced-colors rule is unchanged. Folio and Nordic ignore `data-contrast`.

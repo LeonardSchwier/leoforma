@@ -4,6 +4,11 @@ Versions follow [semver](https://semver.org). Release tags are `vMAJOR.MINOR.PAT
 
 ## Unreleased
 
+## 0.4.0
+
+- Added: two colour roles with the exact libadwaita accent values, `--ds-color-accent-bg` (filled controls, white text on it) and `--ds-color-accent-standalone` (accent used as text or focus colour). Under `data-palette="adwaita"` they follow `data-accent` (blue when absent), `data-theme` or the operating system, and stay the same under `data-contrast="high"`, as in libadwaita. They do not replace the contrast-adjusted accent roles, which are unchanged. Folio and Nordic set both to their own accent and render as before. See [docs/shell.md](docs/shell.md).
+- Changed (types only): `ColorRoles` and `AccentRoles` have the two new required keys `accentBg` and `accentStandalone`, so a host that builds a `Theme` of its own has to add them.
+
 ## 0.3.0
 
 - Changed: the Adwaita theme now uses its symbolic icon set by default (issue #15). Under `data-palette="adwaita"` the 18 mapped icons are drawn from the Adwaita files without `data-icon-set`; set `data-icon-set` to another value (for example `inline`) to keep the inline shapes. `data-icon-set="adwaita"` still works with any palette. A set in `ICON_SETS` can name a palette in `defaultFor`. Folio and Nordic are unchanged. The gallery screenshots in `docs/screenshots` are regenerated and show the new icons. See [docs/components/icons.md](docs/components/icons.md).
