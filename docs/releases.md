@@ -2,6 +2,16 @@
 
 A release is a `vX.Y.Z` tag on a commit that includes the built `dist/`, plus the `npm pack` tarball attached to the GitHub release. The package is not published to a registry ([ADR 0003](adr/0003-release-as-tarball-with-integrity-hash.md)).
 
+## v0.4.0 tarball
+
+| Item | Value |
+| --- | --- |
+| Asset | `leonardschwier-leoforma-0.4.0.tgz` (468983 bytes) |
+| sha512 (npm integrity) | `sha512-9hsTu4f8ZaU9ehClvf9fT1r8iIHvompV55mKUcSqa0+fImkRLl2JwDuGzrXHSpsos4qDjkC7VkgX+CDCLKVZbQ==` |
+| sha256 (GitHub asset digest) | `5f761b4ea04d6511d33f7582a7c428ea14c2c5882dd6cbe9bbb7501137ed2281` |
+
+The sha256 matches the digest GitHub reports for the uploaded asset.
+
 ## v0.3.0 tarball
 
 | Item | Value |
@@ -25,9 +35,9 @@ The sha512 value is what `npm install` of the release URL writes to a consumer's
 ## Verify it yourself
 
 ```sh
-gh release download v0.3.0 -R LeonardSchwier/leoforma -p '*.tgz'
-echo "sha512-$(openssl dgst -sha512 -binary leonardschwier-leoforma-0.3.0.tgz | base64 -w0)"
-sha256sum leonardschwier-leoforma-0.3.0.tgz
+gh release download v0.4.0 -R LeonardSchwier/leoforma -p '*.tgz'
+echo "sha512-$(openssl dgst -sha512 -binary leonardschwier-leoforma-0.4.0.tgz | base64 -w0)"
+sha256sum leonardschwier-leoforma-0.4.0.tgz
 ```
 
 On macOS use `base64 -b 0` or `shasum -a 256`. Both printed values must equal the table. With `curl -L` instead of `gh`, check the file size first: a GitHub outage can return a small HTML error page (for example HTTP 504) instead of the asset.
